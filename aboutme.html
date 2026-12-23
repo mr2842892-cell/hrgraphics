@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Muhammad Ramzan - Founder of HR Graphics from Pir Jo Goth">
+    <meta name="author" content="Muhammad Ramzan - HR Graphics">
+    <title>About Me - HR Graphics</title>
+    
+    <style>
+         .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+.logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+          .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+ .logo-container span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+          .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+         
+        /* Global Reset & Styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        /* Main Wrapper Card */
+        .main-container {
+            background: rgba(20, 30, 48, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 650px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            margin-bottom: 30px;
+        }
+
+        /* Typography & Headings */
+        h1 {
+            font-size: 32px;
+            color: #00f2fe;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+        }
+
+        .about-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: #d1d8e0;
+        }
+
+        .about-content strong {
+            color: #ffffff;
+        }
+
+        .highlight-text {
+            color: #00f2fe;
+            font-weight: 600;
+        }
+
+        /* Contact Section Styling */
+        h2 {
+            font-size: 24px;
+            color: #ffffff;
+            margin-top: 35px;
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 2px solid #00f2fe;
+            padding-bottom: 8px;
+        }
+
+        label {
+            font-weight: 600;
+            color: #a4b0be;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #718093;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #00f2fe;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 242, 254, 0.4);
+        }
+
+        select option {
+            background-color: #1a252f;
+            color: #fff;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .form-spacer {
+            margin-bottom: 20px;
+        }
+
+        /* Button Group & Animations */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Animated Glowing WhatsApp Submit Button */
+        button[type="submit"] {
+            background: linear-gradient(135deg, #00b09b, #96c93d);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 176, 155, 0.4);
+            animation: pulseGlow 2s infinite;
+        }
+
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 176, 155, 0.7);
+            background: linear-gradient(135deg, #00c9a7, #92fe9d);
+        }
+
+        /* Reset Button */
+        button[type="reset"] {
+            background: rgba(231, 76, 60, 0.2);
+            color: #ff6b6b;
+            border: 1px solid rgba(231, 76, 60, 0.4);
+        }
+
+        button[type="reset"]:hover {
+            background: rgba(231, 76, 60, 0.4);
+            color: #fff;
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        /* Pulse Animation Keyframes */
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 176, 155, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 12px rgba(0, 176, 155, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 176, 155, 0);
+            }
+        }
+
+        /* Footer Section */
+        footer {
+            text-align: center;
+            color: #8892b0;
+            font-size: 14px;
+            margin-top: 10px;
+            padding: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            width: 100%;
+            max-width: 650px;
+        }
+
+        footer span {
+            color: #00f2fe;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .main-container {
+                padding: 20px;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+     <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr1.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self">Home</a></li>
+           
+            <li><a href="service-1.html" target="_self">Our Services</a></li>
+            <li><a href="Work-1.html" target="_self">Our Work</a></li>
+             <li><a href="Aboutme.html" target="_self" class="active">About</a></li>
+        </ul>
+    </nav>
+    
+
+    <div class="main-container">
+        <!-- About Section -->
+        <div class="about-content">
+            <h1>👤 About Me</h1>
+            <p>Hi, I am <strong>Muhammad Ramzan,</strong> founder of <strong class="highlight-text">HR GRAPHICS.</strong></p>
+            <p>I don't just design websites and logos, I build brands that make money.</p>
+            <p>If your business needs a professional logo, an eye-catching flyer, or a fast and modern website that brings you customers — you are at the right place.</p>
+            <p>At HR GRAPHICS, we provide: <strong>Professional Web Development, Graphic Design & Logo Making Solutions</strong> at an affordable price.</p>
+            <p>Let's build something amazing together.<br><strong>Contact me today and get your design within 24 hours!</strong></p>
+        </div>
+
+        <!-- Contact Form Section -->
+        <h2>Contact Us</h2>
+
+        <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+
+            <div class="form-spacer">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-spacer">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-spacer">
+                <label for="phone">Contact Number:</label>
+                <input type="tel" id="phone" name="phone" placeholder="Enter your contact number" required>
+            </div>
+
+            <div class="form-spacer">
+                <label for="service">Select Service:</label>
+                <select id="service" name="service" required>
+                    <option value="">-- Select a Service --</option>
+                    <option value="Logo Design">Logo Design</option>
+                    <option value="Visiting Card Design">Visiting Card Design</option>
+                    <option value="Website Design">Website Design</option>
+                    <option value="Social Media Post Design">Social Media Post Design</option>
+                    <option value="Banner Design">Banner Design</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-spacer">
+                <label for="message">Your Message:</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="submit">🚀 Send to WhatsApp</button>
+                <button type="reset">Reset</button>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <p>&copy; 2026 <span>HR Graphics</span>. All Rights Reserved.</p>
+        <p>Founder: Muhammad Ramzan | Contact: <strong>+92 328 3285901</strong></p>
+    </footer>
+
+    <!-- JavaScript for WhatsApp Integration -->
+    <script>
+        function sendToWhatsApp(event) {
+            event.preventDefault(); // Stop default form reload
+
+            let name = document.getElementById('name').value;
+            let email = document.getElementById('email').value;
+            let phone = document.getElementById('phone').value;
+            let service = document.getElementById('service').value;
+            let message = document.getElementById('message').value;
+
+            let whatsappNumber = "923283285901"; 
+
+            let url = `https://wa.me/${whatsappNumber}?text=` +
+                `*New Inquiry - HR Graphics*%0A%0A` +
+                `*Full Name:* ${encodeURIComponent(name)}%0A` +
+                `*Email:* ${encodeURIComponent(email)}%0A` +
+                `*Contact Number:* ${encodeURIComponent(phone)}%0A` +
+                `*Selected Service:* ${encodeURIComponent(service)}%0A` +
+                `*Message:* ${encodeURIComponent(message)}`;
+
+            window.open(url, '_blank').focus();
+        }
+    </script>
+
+</body>
+</html>

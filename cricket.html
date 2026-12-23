@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade 3D Cricket Net-Session</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #0b0f19;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #fff;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        #game-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 500px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            border: 4px solid #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #111;
+        }
+        canvas { display: block; width: 100%; height: 100%; }
+        #hud {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
+            display: flex;
+            justify-content: space-between;
+            pointer-events: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+        .hud-panel {
+            background: rgba(15, 23, 42, 0.85);
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(4px);
+        }
+        #instructions {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.9);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            pointer-events: none;
+            letter-spacing: 0.5px;
+        }
+        #message-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out;
+            text-shadow: 0 4px 12px rgba(0,0,0,0.9);
+        }
+        .six { color: #38bdf8; transform: translate(-50%, -50%) scale(1.2); }
+        .four { color: #facc15; transform: translate(-50%, -50%) scale(1.1); }
+        .out { color: #f87171; transform: translate(-50%, -50%) scale(1.1); }
+    </style>
+    <!-- Include Three.js for 3D Graphics -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+    <div id="game-container">
+        <div id="hud">
+            <div class="hud-panel">SCORE: <span id="score-val">0</span></div>
+            <div class="hud-panel">BALLS LEFT: <span id="balls-val">10</span></div>
+            <div class="hud-panel">WICKET: <span id="wicket-status" style="color: #4ade80;">NOT OUT</span></div>
+        </div>
+        <div id="message-overlay"></div>
+        <div id="instructions">Move Mouse / Tap to Aim &nbsp;|&nbsp; <b>Left Click</b> to Play Shot</div>
+    </div>
+
+    <script>
+        // --- Game Variables & State ---
+        let scene, camera, renderer;
+        let batsman, batPivot, ball, pitch, stumps;
+        let gameState = 'READY'; // READY, BOWLING, HIT, OVER
+        let score = 0;
+        let ballsLeft = 10;
+        let ballSpeed = 0.6;
+        let ballVel = new THREE.Vector3();
+        let targetHitPos = new THREE.Vector2(0, 0);
+        let aimIndicator;
+
+        // UI Elements
+        const scoreEl = document.getElementById('score-val');
+        const ballsEl = document.getElementById('balls-val');
+        const wicketEl = document.getElementById('wicket-status');
+        const msgEl = document.getElementById('message-overlay');
+
+        function init() {
+            // 1. Scene & Camera setup
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x070913);
+            scene.fog = new THREE.FogExp2(0x070913, 0.015);
+
+            camera = new THREE.PerspectiveCamera(60, document.getElementById('game-container').clientWidth / document.getElementById('game-container').clientHeight, 0.1, 1000);
+            camera.position.set(0, 3.5, 9);
+            camera.lookAt(0, 1, -10);
+
+            // 2. Renderer
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(document.getElementById('game-container').clientWidth, document.getElementById('game-container').clientHeight);
+            renderer.shadowMap.enabled = true;
+            document.getElementById('game-container').appendChild(renderer.domElement);
+
+            // 3. Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+            dirLight.position.set(5, 15, 5);
+            dirLight.castShadow = true;
+            scene.add(dirLight);
+
+            // 4. Pitch & Environment
+            createEnvironment();
+
+            // 5. Game Objects (Stumps, Batsman, Bat, Ball)
+            createStumps();
+            createBatsman();
+            createBall();
+
+            // 6. Event Listeners
+            window.addEventListener('resize', onWindowResize, false);
+            window.addEventListener('mousemove', onMouseMove, false);
+            window.addEventListener('mousedown', onMouseDown, false);
+            window.addEventListener('touchmove', onTouchMove, false);
+            window.addEventListener('touchstart', onMouseDown, false);
+
+            // Start first ball delivery
+            resetBall();
+            animate();
+        }
+
+        function createEnvironment() {
+            // Pitch strip
+            const pitchGeo = new THREE.PlaneGeometry(3, 35);
+            const pitchMat = new THREE.MeshStandardMaterial({ color: 0x2e3b2e, roughness: 0.9 });
+            pitch = new THREE.Mesh(pitchGeo, pitchMat);
+            pitch.rotation.x = -Math.PI / 2;
+            pitch.position.set(0, 0, -7.5);
+            pitch.receiveShadow = true;
+            scene.add(pitch);
+
+            // Outfield / Surroundings
+            const outfieldGeo = new THREE.PlaneGeometry(200, 200);
+            const outfieldMat = new THREE.MeshStandardMaterial({ color: 0x143614, roughness: 1.0 });
+            const outfield = new THREE.Mesh(outfieldGeo, outfieldMat);
+            outfield.rotation.x = -Math.PI / 2;
+            outfield.position.set(0, -0.05, 0);
+            outfield.receiveShadow = true;
+            scene.add(outfield);
+        }
+
+        function createStumps() {
+            stumps = new THREE.Group();
+            const stumpGeo = new THREE.CylinderGeometry(0.04, 0.04, 0.8, 12);
+            const stumpMat = new THREE.MeshStandardMaterial({ color: 0xd4b28c });
+
+            for (let i = -1; i <= 1; i++) {
+                const stump = new THREE.Mesh(stumpGeo, stumpMat);
+                stump.position.set(i * 0.18, 0.4, 0);
+                stump.castShadow = true;
+                stumps.add(stump);
+            }
+            scene.add(stumps);
+        }
+
+        function createBatsman() {
+            batsman = new THREE.Group();
+
+            // Body
+            const bodyGeo = new THREE.CylinderGeometry(0.2, 0.15, 1.1, 16);
+            const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a }); // Blue jersey
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            body.position.set(-0.4, 0.85, 0.2);
+            body.castShadow = true;
+            batsman.add(body);
+
+            // Head / Helmet
+            const headGeo = new THREE.SphereGeometry(0.16, 16, 16);
+            const headMat = new THREE.MeshStandardMaterial({ color: 0x111827 });
+            const head = new THREE.Mesh(headGeo, headMat);
+            head.position.set(-0.4, 1.5, 0.2);
+            batsman.add(head);
+
+            // Bat Pivot & Bat
+            batPivot = new THREE.Group();
+            batPivot.position.set(-0.35, 0.8, 0.3);
+
+            const batGeo = new THREE.BoxGeometry(0.12, 0.9, 0.04);
+            const batMat = new THREE.MeshStandardMaterial({ color: 0xc29b61, roughness: 0.5 });
+            const bat = new THREE.Mesh(batGeo, batMat);
+            bat.position.set(0, -0.35, 0);
+            bat.castShadow = true;
+            batPivot.add(bat);
+
+            batsman.add(batPivot);
+            scene.add(batsman);
+        }
+
+        function createBall() {
+            const ballGeo = new THREE.SphereGeometry(0.06, 24, 24);
+            const ballMat = new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.3 }); // Red/Orange cricket ball
+            ball = new THREE.Mesh(ballGeo, ballMat);
+            ball.castShadow = true;
+            scene.add(ball);
+        }
+
+        function resetBall() {
+            if (ballsLeft <= 0) {
+                endGame();
+                return;
+            }
+            gameState = 'READY';
+            ball.position.set((Math.random() - 0.5) * 1.2, 1.5, -22); // Bowled from afar
+            
+            // Randomize delivery speed & target line
+            ballSpeed = 0.55 + Math.random() * 0.25;
+            const targetX = (Math.random() - 0.5) * 0.8;
+            const targetZ = 0.2;
+            
+            ballVel.set(
+                (targetX - ball.position.x) / (25 / ballSpeed),
+                (0.1 - ball.position.y) / (25 / ballSpeed) - 0.5 * 0.015 * (25 / ballSpeed),
+                ballSpeed
+            );
+
+            // Trigger bowling motion after a brief beat
+            setTimeout(() => {
+                if(gameState === 'READY') gameState = 'BOWLING';
+            }, 600);
+        }
+
+        function onMouseMove(event) {
+            updateAim(event.clientX, event.clientY);
+        }
+
+        function onTouchMove(event) {
+            if (event.touches.length > 0) {
+                updateAim(event.touches[0].clientX, event.touches[0].clientY);
+            }
+        }
+
+        function updateAim(clientX, clientY) {
+            const rect = renderer.domElement.getBoundingClientRect();
+            const x = ((clientX - rect.left) / rect.width) * 2 - 1;
+            const y = -((clientY - rect.top) / rect.height) * 2 + 1;
+            
+            targetHitPos.set(x, y);
+
+            // Tilt bat according to mouse/touch position for directional loft/shot placement
+            if (batPivot) {
+                batPivot.rotation.y = x * 0.8;
+                batPivot.rotation.z = -y * 0.5;
+            }
+        }
+
+        function onMouseDown(e) {
+            if (e.target.tagName !== 'CANVAS' && e.type !== 'touchstart') return;
+            if (gameState === 'BOWLING') {
+                executeShot();
+            } else if (gameState === 'OVER') {
+                restartGame();
+            }
+        }
+
+        function executeShot() {
+            // Calculate distance timing window from stumps (z = 0)
+            const distanceToStumps = Math.abs(ball.position.z);
+            
+            if (distanceToStumps < 1.2) {
+                // Successful Hit Calculation
+                gameState = 'HIT';
+                
+                const timingQuality = 1 - Math.min(1, distanceToStumps / 1.2);
+                const power = 0.8 + timingQuality * 0.9;
+                
+                // Direction vector derived from player aim
+                const dirX = targetHitPos.x * 2.5;
+                const dirZ = -1.5 - Math.abs(targetHitPos.y) * 1.5;
+                const dirY = 0.6 + Math.abs(targetHitPos.y) * 0.9;
+
+                ballVel.set(dirX * power, dirY * power, dirZ * power);
+
+                // Swing bat animation feedback
+                if (batPivot) {
+                    batPivot.rotation.x -= 0.6;
+                    setTimeout(() => { batPivot.rotation.x += 0.6; }, 150);
+                }
+
+                evaluateShotResult(dirZ, Math.abs(dirX));
+                
+                ballsLeft--;
+                ballsEl.textContent = ballsLeft;
+
+                setTimeout(resetBall, 1800);
+            }
+        }
+
+        function evaluateShotResult(depth, width) {
+            let runs = 0;
+            if (depth < -25 && width < 1.2) {
+                showPopup("SIX!", "six");
+                score += 6;
+            } else if (depth < -15) {
+                showPopup("FOUR!", "four");
+                score += 4;
+            } else if (depth < -8) {
+                showPopup("2 RUNS", "");
+                score += 2;
+            } else {
+                showPopup("1 RUN", "");
+                score += 1;
+            }
+            scoreEl.textContent = score;
+        }
+
+        function showPopup(text, className) {
+            msgEl.textContent = text;
+            msgEl.className = className;
+            msgEl.style.opacity = '1';
+            setTimeout(() => {
+                msgEl.style.opacity = '0';
+            }, 900);
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (gameState === 'BOWLING' || gameState === 'HIT') {
+                ball.position.add(ballVel);
+                
+                // Apply subtle gravity if hit in the air
+                if (gameState === 'HIT') {
+                    ballVel.y -= 0.02; // Gravity
+                }
+
+                // Check bowled / missed wicket condition
+                if (gameState === 'BOWLING' && ball.position.z > 0.3) {
+                    // Ball passed batsman
+                    if (ball.position.x > -0.3 && ball.position.x < 0.3 && ball.position.y < 0.8) {
+                        // BOWLED!
+                        gameState = 'OVER';
+                        wicketEl.textContent = "BOWLED OUT!";
+                        wicketEl.style.color = "#f87171";
+                        showPopup("BOWLED!", "out");
+                        ballsLeft--;
+                        ballsEl.textContent = ballsLeft;
+                        setTimeout(resetBall, 2000);
+                    } else if (ball.position.z > 3) {
+                        // Dot ball / Passed through
+                        ballsLeft--;
+                        ballsEl.textContent = ballsLeft;
+                        resetBall();
+                    }
+                }
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        function endGame() {
+            gameState = 'OVER';
+            wicketlet = document.getElementById('wicket-status');
+            wicketEl.textContent = "SESSION ENDED";
+            msgEl.textContent = `FINAL SCORE: ${score}`;
+            msgEl.className = "six";
+            msgEl.style.opacity = '1';
+            
+            setTimeout(() => {
+                document.getElementById('instructions').innerHTML = "Click anywhere to Play Again";
+            }, 1000);
+        }
+
+        function restartGame() {
+            score = 0;
+            ballsLeft = 10;
+            scoreEl.textContent = score;
+            ballsEl.textContent = ballsLeft;
+            wicketEl.textContent = "NOT OUT";
+            wicketEl.style.color = "#4ade80";
+            document.getElementById('instructions').innerHTML = "Move Mouse / Tap to Aim &nbsp;|&nbsp; <b>Left Click</b> to Play Shot";
+            resetBall();
+        }
+
+        function onWindowResize() {
+            const container = document.getElementById('game-container');
+            camera.aspect = container.clientWidth / container.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(container.clientWidth, container.clientHeight);
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>

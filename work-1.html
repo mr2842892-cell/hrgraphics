@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr">
+   <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HR Graphics portfolio - logo design, business cards, flyer design, cv design by Muhammad Ramzan in pir jo goth">
+    <meta name="author" content="Muhammad Ramzan - HR Graphics">
+    <title>Our Work - HR Graphics</title>
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- روٹ ویری ایبلز اور گلوبل اسٹائل --- */
+        :root {
+            --primary-glow: #38bdf8;
+            --secondary-glow: #a855f7;
+            --glass-bg: rgba(15, 23, 42, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            /* یہاں آپ اپنے بیک گراؤنڈ کی امیج کا نام سیٹ کر سکتے ہیں */
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.9)), url('bg/yy.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #f8fafc;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* --- نیویگیشن بار (گلاس مورفزم) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-glow);
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-glow);
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+        .subscribe-nav-btn {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: white !important;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .subscribe-nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+        }
+
+        /* --- ہیدرز اور ٹائٹلز --- */
+        h1 {
+            text-align: center;
+            margin: 40px 0 10px;
+            font-size: 38px;
+            background: linear-gradient(to right, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            text-align: center;
+            margin: 40px 0 20px;
+            font-size: 26px;
+            color: #e2e8f0;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.3);
+            display: table;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        p {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #94a3b8;
+            font-size: 16px;
+        }
+
+        /* --- ویب سائٹس پروجیکٹ بٹنز (الگ الگ کلرز اور اینیمیشنز) --- */
+        .portfolio-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto 50px;
+            padding: 0 20px;
+        }
+
+        .work-btn {
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            display: inline-block;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .work-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.4);
+        }
+
+        /* ہر پروجیکٹ بٹن کے لیے الگ الگ دلکش رنگ */
+        .work-btn:nth-child(1) { background: linear-gradient(135deg, #f43f5e, #fb7185); }
+        .work-btn:nth-child(2) { background: linear-gradient(135deg, #10b981, #34d399); }
+        .work-btn:nth-child(3) { background: linear-gradient(135deg, #f59e0b, #fbbf24); }
+        .work-btn:nth-child(4) { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
+        .work-btn:nth-child(5) { background: linear-gradient(135deg, #8b5cf6, #a78bfa); }
+        .work-btn:nth-child(6) { background: linear-gradient(135deg, #ec4899, #f472b6); }
+
+        /* --- گیلری اور فگرز (شیشے کا گیلری کارڈ) --- */
+        figure {
+            display: inline-block;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            margin: 15px;
+            width: 300px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            vertical-align: top;
+            text-align: center;
+        }
+
+        figure:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(56, 189, 248, 0.2);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        figure img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.5s ease;
+        }
+
+        figure img:hover {
+            transform: scale(1.08);
+        }
+
+        figcaption {
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #f1f5f9;
+            background: rgba(15, 23, 42, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- گیلری کنٹینر لے آؤٹ --- */
+        .gallery-section {
+            text-align: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- لائیٹ باکس (زوم امیج ماڈل) --- */
+        .lightbox-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .lightbox-modal img {
+            max-width: 90%;
+            max-height: 80vh;
+            border-radius: 10px;
+            border: 2px solid var(--primary-glow);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+            animation: zoomIn 0.3s ease;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary-glow);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- فلوٹنگ واٹس ایپ بٹن --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            z-index: 1500;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.8);
+        }
+
+        /* --- سبسکرائب ماڈل (پاپ اپ) --- */
+        .subscribe-modal {
+            display: none;
+            position: fixed;
+            z-index: 2500;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .subscribe-content {
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .subscribe-content h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .subscribe-content input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 15px 0;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .subscribe-content input:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .subscribe-submit-btn {
+            background: linear-gradient(135deg, #38bdf8, #2563eb);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: opacity 0.3s;
+        }
+
+        .subscribe-submit-btn:hover {
+            opacity: 0.9;
+        }
+
+        .close-sub-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #94a3b8;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .close-sub-modal:hover {
+            color: white;
+        }
+
+        /* رسپانسو میڈیا کوئریز */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* موبائل کے لیے سمپل نیو بار یا حسب ضرورت ایڈجسٹمنٹ */
+            }
+        }
+
+  /* --- فوٹر سیکشن (پروفیشنل ڈیزائن) --- */
+        footer {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 20px;
+            margin-top: 5px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-socials a.facebook:hover {
+            background: #1877f2;
+            border-color: #1877f2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        .footer-socials a.whatsapp:hover {
+            background: #25d366;
+            border-color: #25d366;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .footer-text {
+            font-size: 15px;
+            color: #94a3b8;
+        }
+
+        .footer-text span {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+   </style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+
+<body>
+    <!-- نیویگیشن بار -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr1.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self">Home</a></li>
+           
+            <li><a href="Work-1.html" target="_self" class="active">Our Work</a></li>
+             <li><a href="#Logodesign" target="_self">Logo Designs</a></li>
+            <li><a href="#Thumbnaildesign" target="_self">Thumbnail Designs</a></li>
+            <li><a href="#flyerdesign" target="_self">flyer Designs</a></li>
+                 <li><a href="#Panaflexdesign" target="_self">Panaflex Designs</a></li>
+                     <li><a href="#smpdesign" target="_self">SocialMediaPost Designs</a></li>
+            <li><a href="#" class="subscribe-nav-btn" onclick="openSubscribeModal(event)">Subscribe</a></li>
+        </ul>
+    </nav>
+    
+    <h1>OUR WORK</h1>
+    <h2>Web Development</h2>
+    <h3>WEB Pages Samples</h3>
+
+    <p>Hamare banaye gaye kuch behtareen projects ko dekhne ke liye neech diye gaye buttons par click karein:</p>
+
+    <!-- 5 الگ الگ کلرز والے پروجیکٹ بٹنز -->
+    <div class="portfolio-container">
+        <a href="Fashion e comarce.html" class="work-btn" target="_self"><i class="fa-solid fa-shirt"></i> Project 1 (Fashion E-Commerce)</a>
+        <a href="organic store.html" class="work-btn" target="_self"><i class="fa-solid fa-seedling"></i> Project 2 (Organic Store)</a>
+        <a href="packaging.html" class="work-btn" target="_self"><i class="fa-solid fa-box-archive"></i> Project 3 (Packaging Business)</a>
+        <a href="pro tech.html" class="work-btn" target="_self"><i class="fa-solid fa-laptop-code"></i> Project 4 (Technology Services)</a>
+        <a href="shop now.html" class="work-btn" target="_self"><i class="fa-solid fa-store"></i> Project 5 (Business Site)</a>
+        <a href="shop 🛍️.html" class="work-btn" target="_self"><i class="fa-solid fa-bag-shopping"></i> Project 6 (Business Site)</a>
+    </div>
+
+    <div class="gallery-section">
+        <section id="Logodesign">
+        <h2>Logo Designs</h2>
+        
+        <figure>
+            <img src="images/hr logo.jpg" alt="Logo design">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/1.jpg" alt="Logo design">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/n1.jpg" alt="Card">
+            <figcaption>Kiryana Store Logo</figcaption>
+        </figure>
+        <figure>
+            <img src="images/n2.jpg" alt="Card">
+            <figcaption>Kiryana Store Logo</figcaption>
+        </figure>
+        <figure>
+            <img src="images/n3.jpg" alt="Card">
+            <figcaption>Kiryana Store Logo</figcaption>
+        </figure>
+        <figure>
+            <img src="images/n4.jpg" alt="Card">
+            <figcaption>Kiryana Store Logo</figcaption>
+        </figure>
+        <figure>
+            <img src="images/NIAZ.jpg" alt="Card">
+            <figcaption>Kiryana Store Logo</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l1.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l2.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l3.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l4.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l5.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l6.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l7.jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l10.png" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (1).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (2).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (3).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (4).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (5).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (6).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (7).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (8).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (9).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (10).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (11).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (12).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (13).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (14).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (15).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (16).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (17).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (18).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (19).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (20).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (21).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (22).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (23).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (24).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (25).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (26).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (27).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (28).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (29).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (30).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (31).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (32).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (33).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (34).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (35).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (36).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (37).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (38).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (39).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (40).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (41).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (42).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (43).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (44).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (45).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (46).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (47).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (48).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (49).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (50).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (51).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (52).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (53).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (54).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (55).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (56).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (57).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        <figure>
+            <img src="images/l9 (58).jpg" alt="Card">
+            <figcaption>Logo Design</figcaption>
+        </figure>
+        </section>
+        <section id="Thumbnaildesign">
+
+        <h2>Thumbnail Design</h2>
+        <figure><img src="thumbnail/th1.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th2.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th3.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th4.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th5.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th6.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th7.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th8.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th9.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th10.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th11.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th12.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th13.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th14.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th15.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+        <figure><img src="thumbnail/th16.jpg" alt="Thumbnail"><figcaption>Thumbnail Design</figcaption></figure>
+</section>
+<section id="flyerdesign">
+        <h2>Flyer Design</h2>
+        <figure><img src="images/fl.jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl2.jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (1).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (2).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (3).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (4).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (5).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (6).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (7).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (8).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+        <figure><img src="images/fl (9).jpg" alt="Flyer"><figcaption>Flyer Design</figcaption></figure>
+</section>
+<section id="Panaflexdesign">
+        <h2>Panaflex Design</h2>
+        <figure><img src="images/p (1).jpg" alt="Panaflex"><figcaption>Panaflex Design</figcaption></figure>
+        <figure><img src="images/p (2).jpg" alt="Panaflex"><figcaption>Panaflex Design</figcaption></figure>
+        <figure><img src="images/p (3).jpg" alt="Panaflex"><figcaption>Panaflex Design</figcaption></figure>
+        <figure><img src="images/p (4).jpg" alt="Panaflex"><figcaption>Panaflex Design</figcaption></figure>
+        <figure><img src="images/p (5).jpg" alt="Panaflex"><figcaption>Panaflex Design</figcaption></figure>
+</section>
+<section id="smpdesign">
+        <h2>Social Media Post Design</h2>
+        <figure><img src="thumbnail/sp1.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp12.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp13.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp2.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp3.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp4.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp5.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp6.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp7.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp8.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp9.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp10.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="thumbnail/sp11.jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (1).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (2).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (3).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (4).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (5).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (6).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+        <figure><img src="images/sp (7).jpg" alt="Social"><figcaption>Social Media Post Design</figcaption></figure>
+    </div>
+</section>
+ <!-- فوٹر سیکشن -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2026 <span>HR Graphics</span>. All Rights Reserved. Designed by <strong>Muhammad Ramzan</strong></p>
+            <div class="footer-socials">
+                <!-- فیس بک کا لنک -->
+                <a href="https://facebook.com" target="_blank" class="facebook" title="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <!-- واٹس ایپ کا لنک -->
+                <a href="https://wa.me/923283285901" target="_blank" class="whatsapp" title="WhatsApp: 03283285901">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- فلوٹنگ واٹس ایپ بٹن (یہاں اپنا واٹس ایپ نمبر 923xxxxxxxxx فارمیٹ میں لکھیں) -->
+    <a href="https://wa.me/923283285901?text=Assalam-o-Alaikum,%20I%20visited%20your%20portfolio%20and%20want%20to%20hire%20you." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- لائٹ باکس ماڈل (زوم کے لیے) -->
+    <div class="lightbox-modal" id="lightboxModal">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img id="lightboxImg" src="" alt="Zoomed Image">
+    </div>
+
+    <!-- سبسکرائب پاپ اپ ماڈل -->
+    <div class="subscribe-modal" id="subscribeModal">
+        <div class="subscribe-content">
+            <span class="close-sub-modal" onclick="closeSubscribeModal()">&times;</span>
+            <h3>Subscribe to HR Graphics</h3>
+            <p style="margin-bottom: 10px;">Apna email enter karein taake nayi updates aap tak pahunch sakein:</p>
+            <form id="subscribeForm" onsubmit="handleSubscribe(event)">
+                <input type="email" id="subscriberEmail" placeholder="Enter your email address..." required>
+                <button type="submit" class="subscribe-submit-btn">Subscribe Now</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- جاوا اسکرپٹ (لائٹ باکس اور سبسکرائب ہینڈلر کے لیے) -->
+    <script>
+        // امیج پر کلک کرنے پر لائٹ باکس کھلنا
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        const images = document.querySelectorAll('figure img');
+
+        images.forEach(img => {
+            img.addEventListener('click', function() {
+                modal.style.display = 'flex';
+                modalImg.src = this.src;
+            });
+        });
+
+        function closeLightbox() {
+            modal.style.display = 'none';
+        }
+
+        // باہر کلک کرنے پر بھی ماڈل بند ہو جائے
+        modal.addEventListener('click', function(e) {
+            if(e.target === modal) {
+                closeLightbox();
+            }
+        });
+
+        // سبسکرائب ماڈل کنٹرولز
+        const subModal = document.getElementById('subscribeModal');
+
+        function openSubscribeModal(e) {
+            e.preventDefault();
+            subModal.style.display = 'flex';
+        }
+
+        function closeSubscribeModal() {
+            subModal.style.display = 'none';
+        }
+
+        // سبسکرائب ڈیٹا ہینڈلنگ (واٹس ایپ اور گوگل شیٹس کے لیے)
+        function handleSubscribe(e) {
+            e.preventDefault();
+            const email = document.getElementById('subscriberEmail').value;
+            
+            // یہ آپ کی ای میل کو گوگل شیٹ یا فارم سپری (Formspree) پر بھیجنے یا واٹس ایپ پر ری ڈائریکٹ کرنے کے لیے ہے
+            alert('Shukriya! Aapka email (' + email + ') successfully register ho gaya hai.');
+            
+            // اگر آپ چاہیں کہ یہ ڈائریکٹ واٹس ایپ پر میسج بن کر آئے:
+            let whatsappUrl = `https://wa.me/923283285901?text=New%20Subscriber%20Email:%20${encodeURIComponent(email)}`;
+            // window.open(whatsappUrl, '_blank');
+
+            subModal.style.display = 'none';
+            document.getElementById('subscriberEmail').value = '';
+        }
+    </script>
+</body>
+</html>

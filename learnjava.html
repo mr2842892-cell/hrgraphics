@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARN JAVA BY HR GRAPHICS - Complete With Intro + Tags + View</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+   /* --- نیویگیشن بار (گلاس مورفزم) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#f6f7ff}
+header{background:linear-gradient(90deg,#b00020,#ff6a00);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+.logo{font-weight:800;display:flex;gap:10px;align-items:center}
+.logo img{width:48px;height:48px;background:#fff;border-radius:12px;padding:5px}
+.lang button{border:none;padding:9px 18px;border-radius:20px;font-weight:800;cursor:pointer;margin-left:6px}
+#en{background:#ffeb3b} #ur{background:#fff}
+.hero{background:linear-gradient(135deg,#b00020,#ff6a00);color:#fff;text-align:center;padding:50px 5%}
+.hero h1{font-size:42px} .hero span{color:#ffeb3b}
+.intro{background:#fff;margin:20px 5%;border-radius:20px;padding:25px;box-shadow:0 10px 30px rgba(0,0,0,0.07);border-top:8px solid #b00020}
+.intro h2{color:#b00020;font-size:24px}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}
+@media(max-width:800px){.intro-grid{grid-template-columns:1fr}}
+.box{border-radius:12px;padding:16px;line-height:1.8;font-size:13px}
+.box-en{background:#fff0f0;border:1px solid #ffc7c7} .box-ur{background:#fff8e6;border:1px solid #ffdab3;font-family:'Noto Nastaliq Urdu';direction:rtl;text-align:right;font-size:20px}
+.container{padding:20px 5%}
+.card{background:#fff;border-radius:18px;padding:22px;margin-bottom:22px;box-shadow:0 10px 25px rgba(0,0,0,0.07);border-left:7px solid #b00020}
+.card h2{color:#b00020;font-size:20px}
+.wajah{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:900px){.wajah{grid-template-columns:1fr}}
+.w{background:#f9f9ff;border:1px solid #ddd;border-radius:10px;padding:12px;font-size:12.5px;line-height:1.7}
+.w b{color:#b00020;display:block;margin-bottom:5px}
+.w.ur{font-family:'Noto Nastaliq Urdu';direction:rtl;text-align:right;font-size:18px;background:#fff8e6}
+.grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:12px;margin-top:14px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+pre{background:#111;color:#7CFF7C;padding:14px;border-radius:10px;font-size:12px;overflow:auto;font-family:'JetBrains Mono',monospace;white-space:pre-wrap}
+.out{background:#0f2e15;border:2px solid #2d8a3e;border-radius:10px;padding:14px;color:#7CFF7C;font-family:'JetBrains Mono',monospace;min-height:60px}
+footer{background:#1a0005;color:#fff;text-align:center;padding:25px} footer b{color:#ffeb3b}
+.search{max-width:600px;margin:18px auto;background:#fff;border-radius:25px;display:flex;padding:6px 15px} .search input{flex:1;border:none;outline:none;padding:8px}
+.badge{font-size:10px;background:#ffeb3b;padding:4px 8px;border-radius:10px;margin-left:8px;color:#000}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+   <!-- نیویگیشن بار -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr1.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self">Home</a></li>
+            
+            <li><a href="learnhtml.html" target="_self">learnhtml</a></li>
+            <li><a href="learncss.html" target="_self">Learncss</a></li>
+            
+             <li><a href="learnjava.html" target="_self" class="active">Learn JS</a></li>
+        </ul>
+    </nav>
+
+
+<header>
+<div class="logo"><img src="images/hr1.jpg"> LEARN JAVA BY HR GRAPHICS</div>
+<div class="lang"><button id="en" onclick="setLang('en')">ENGLISH</button><button id="ur" onclick="setLang('ur')">اردو</button></div>
+</header>
+
+<div class="hero">
+<h1>LEARN <span>JAVA</span> BY HR GRAPHICS</h1>
+<p id="hEn">Complete Java Course - Introduction + History + Every Topic with Use, Code & Output View</p>
+<p id="hUr" style="display:none;font-family:'Noto Nastaliq Urdu';font-size:20px">مکمل جاوا کورس - تعارف + تاریخ + ہر ٹاپک کی وجہ، کوڈ اور آؤٹ پٹ کے ساتھ</p>
+<div class="search">🔍 <input id="s" placeholder="Search... class, loop, array, introduction" onkeyup="render()"></div>
+</div>
+
+<div class="intro">
+<h2>📖 JAVA INTRODUCTION / جاوا کا تعارف</h2>
+<div class="intro-grid">
+<div class="box box-en">
+<h3>What is Java?</h3>
+Java is a High-Level, Object-Oriented Language. Used for Android Apps, Web, Games. Slogan: <b>Write Once, Run Anywhere</b><br>
+<b>Creator:</b> James Gosling (Sun Microsystems - Now Oracle) in 1995.<br>
+<b>First Name:</b> Oak, then Green, then Java (Java coffee island)<br>
+<b>How it works:</b> JDK = for writing, JRE = for running, JVM = converts code to machine language.<br>
+<b>Where used:</b> Android Apps (80% apps), Websites (Spring), Games (Minecraft), Banks, ATM.
+</div>
+<div class="box box-ur">
+<h3>جاوا کیا ہے؟</h3>
+جاوا ایک ہائی لیول، آبجیکٹ اورینٹڈ زبان ہے۔ اینڈرائیڈ ایپس، ویب سائٹس، گیمز بنانے کے لیے استعمال ہوتی ہے۔ نعرہ: <b>ایک بار لکھو، ہر جگہ چلاؤ</b><br>
+<b>بنانے والا:</b> جیمز گوسلنگ (سن مائیکرو سسٹمز - اب اوریکل) 1995 میں۔<br>
+<b>پہلا نام:</b> Oak، پھر Green، پھر Java (کافی جزیرے کے نام پر)<br>
+<b>کیسے کام کرتی ہے:</b> JDK لکھنے کے لیے، JRE چلانے کے لیے، JVM مشین کی زبان میں بدلتا ہے۔<br>
+<b>کہاں استعمال:</b> اینڈرائیڈ ایپس، ویب سائٹس، مائن کرافٹ گیم، بینک۔
+</div>
+</div>
+</div>
+
+<div class="container" id="main"></div>
+
+<footer><p>© 2026 All Rights Reserved</p><h3>COPY RIGHT BY <b>HR GRAPHICS</b></h3></footer>
+
+<script>
+const DATA=[
+{tag:"Hello World", lvl:"INTRO", useEn:"Entry point of Java. main method is where program starts. System.out.println prints output.", useUr:"جاوا کا داخلی دروازہ۔ main میتھڈ سے پروگرام شروع ہوتا ہے۔ System.out.println آؤٹ پٹ پرنٹ کرتا ہے۔", code:`public class Main {\n  public static void main(String[] args) {\n    System.out.println("Hello HR Graphics");\n  }\n}`, out:"Hello HR Graphics"},
+{tag:"Variables & Data Types", lvl:"BASIC", useEn:"To store data. int=number, String=text, double=decimal, boolean=true/false, char=single letter.", useUr:"ڈیٹا اسٹور کرنے کے لیے۔ int نمبر، String متن، double اعشاریہ، boolean سچ/جھوٹ، char ایک حرف۔", code:`int age = 20;\nString name = "Ali";\ndouble price = 99.5;\nboolean pass = true;\nchar grade = 'A';\nSystem.out.println(name + " " + age);`, out:"Ali 20"},
+{tag:"Operators", lvl:"BASIC", useEn:"For calculations: + - * / % and comparison == != > <", useUr:"حساب کے لیے: جمع، تفریق، ضرب، تقسیم اور موازنہ۔", code:`int a=10, b=3;\nSystem.out.println(a+b); // 13\nSystem.out.println(a%b); // 1 (remainder)\nSystem.out.println(a>5); // true`, out:"13\n1\ntrue"},
+{tag:"if else & else if", lvl:"CONDITION", useEn:"Checks condition and runs different code based on true/false.", useUr:"شرط چیک کر کے مختلف کوڈ چلاتا ہے۔", code:`int marks=80;\nif(marks>=80){\n System.out.println("A Grade");\n} else if(marks>=50){\n System.out.println("Pass");\n} else {\n System.out.println("Fail");\n}`, out:"A Grade"},
+{tag:"switch", lvl:"CONDITION", useEn:"Better than many if else when checking same variable with many values.", useUr:"ایک ہی ویری ایبل کی بہت سی ویلیوز چیک کرنے کے لیے if else سے بہتر۔", code:`int day=2;\nswitch(day){\n case 1: System.out.println("Monday"); break;\n case 2: System.out.println("Tuesday"); break;\n default: System.out.println("Other");\n}`, out:"Tuesday"},
+{tag:"for Loop", lvl:"LOOP", useEn:"Repeats code fixed times. Best when you know count.", useUr:"کوڈ کو مقررہ بار دہراتا ہے۔ جب گنتی معلوم ہو۔", code:`for(int i=1; i<=5; i++){\n  System.out.println("HR " + i);\n}`, out:"HR 1\nHR 2\nHR 3\nHR 4\nHR 5"},
+{tag:"while & do while", lvl:"LOOP", useEn:"while checks first then runs. do while runs at least once even if false.", useUr:"while پہلے چیک پھر چلتا ہے۔ do while ایک بار ضرور چلتا ہے چاہے شرط غلط ہو۔", code:`int i=1;\nwhile(i<=3){\n System.out.println(i);\n i++;\n}`, out:"1\n2\n3"},
+{tag:"Array", lvl:"DATA", useEn:"Stores multiple values in single variable. Index starts from 0.", useUr:"ایک ہی ویری ایبل میں بہت سی ویلیوز۔ انڈیکس 0 سے شروع۔", code:`String[] cities={"Karachi","Lahore","Multan"};\nSystem.out.println(cities[0]);\nfor(String c: cities){\n System.out.println(c);\n}`, out:"Karachi\nKarachi\nLahore\nMultan"},
+{tag:"Method / Function", lvl:"FUNCTION", useEn:"Block of code that does specific task. Reusable. Can take parameters and return value.", useUr:"کوڈ کا بلاک جو خاص کام کرے۔ بار بار استعمال۔ پیرامیٹر لے سکتا ہے اور ویلیو واپس کر سکتا ہے۔", code:`static int add(int a, int b){\n  return a+b;\n}\npublic static void main(String[] args){\n  System.out.println(add(5,3));\n}`, out:"8"},
+{tag:"Class & Object", lvl:"OOP", useEn:"Class is blueprint/design. Object is real instance made from class. Heart of Java OOP.", useUr:"Class نقشہ/ڈیزائن ہے۔ Object اس نقشے سے بنی حقیقی چیز۔ جاوا OOP کا دل۔", code:`class Student{\n  String name; int age;\n  void show(){ System.out.println(name+" "+age); }\n}\nStudent s1=new Student();\ns1.name="Ali"; s1.age=20;\ns1.show();`, out:"Ali 20"},
+{tag:"Constructor", lvl:"OOP", useEn:"Special method called automatically when object is created. Same name as class. Used to set initial values.", useUr:"خاص میتھڈ جو آبجیکٹ بنتے ہی خود چلتا ہے۔ نام کلاس جیسا۔ شروعاتی ویلیو سیٹ کرنے کے لیے۔", code:`class Student{\n  Student(){ System.out.println("Object Created"); }\n}\nStudent s=new Student();`, out:"Object Created"},
+{tag:"Inheritance - extends", lvl:"OOP ADV", useEn:"Child class gets properties of parent class. Reusability. extends keyword.", useUr:"بچہ کلاس والد کی خصوصیات لیتی ہے۔ دوبارہ استعمال۔ extends لفظ۔", code:`class Father{ void house(){ System.out.println("House"); } }\nclass Son extends Father{ void bike(){ System.out.println("Bike"); } }\nSon s=new Son();\ns.house(); s.bike();`, out:"House\nBike"},
+{tag:"Polymorphism - Overloading", lvl:"OOP ADV", useEn:"Same method name but different parameters. Compile-time polymorphism.", useUr:"ایک ہی نام کے کئی میتھڈ لیکن مختلف پیرامیٹر۔", code:`static void sum(int a,int b){ System.out.println(a+b); }\nstatic void sum(int a,int b,int c){ System.out.println(a+b+c); }\nsum(2,3);\nsum(2,3,4);`, out:"5\n9"},
+{tag:"Encapsulation", lvl:"OOP ADV", useEn:"Hiding data with private and providing getter/setter. Security.", useUr:"ڈیٹا کو private کر کے چھپانا اور getter/setter سے دینا۔ حفاظت۔", code:`class Person{\n private int age;\n public void setAge(int a){ age=a; }\n public int getAge(){ return age; }\n}`, out:"Age set via setter, get via getter"},
+{tag:"Abstraction & Interface", lvl:"OOP ADV", useEn:"Abstraction hides implementation. Interface has only abstract methods.", useUr:"ایبسٹریکشن اندرونی کام چھپاتا ہے۔ انٹرفیس میں صرف خاکہ ہوتا ہے۔", code:`abstract class Animal{ abstract void sound(); }\nclass Dog extends Animal{ void sound(){ System.out.println("Bhow Bhow"); } }`, out:"Bhow Bhow"},
+{tag:"Exception Handling", lvl:"ADV", useEn:"Handles errors so program doesn't crash. try-catch.", useUr:"ایرر کو سنبھالتا ہے تاکہ پروگرام بند نہ ہو۔ try-catch۔", code:`try{\n int a=10/0;\n}catch(Exception e){\n System.out.println("Error: Cannot divide by zero");\n}`, out:"Error: Cannot divide by zero"},
+{tag:"Scanner - User Input", lvl:"INPUT", useEn:"Takes input from keyboard from user.", useUr:"یوزر سے کی بورڈ کے ذریعے ان پٹ لیتا ہے۔", code:`import java.util.Scanner;\nScanner sc=new Scanner(System.in);\nSystem.out.print("Name: ");\nString name=sc.nextLine();\nSystem.out.println("Hello "+name);`, out:"Name: Ali\nHello Ali"},
+];
+
+function render(){
+ let q=document.getElementById('s').value.toLowerCase();
+ let m=document.getElementById('main'); m.innerHTML='';
+ DATA.filter(d=>d.tag.toLowerCase().includes(q) || d.lvl.toLowerCase().includes(q)).forEach(d=>{
+   m.innerHTML+=`<div class="card"><h2>&lt; ${d.tag.toUpperCase()} &gt; <span class="badge">${d.lvl}</span></h2>
+   <div class="wajah">
+     <div class="w"><b>🔹 USE / استعمال (EN):</b>${d.useEn}</div>
+     <div class="w ur"><b>🔹 استعمال (اردو):</b>${d.useUr}</div>
+     <div class="w" style="background:#fff0f0"><b>💡 Why Use? / کیوں استعمال ہوتا ہے؟</b>Ye topic Java me is liye zaroori hai kyunki iske baghair program mukammal nahi hota. / یہ ٹاپک اس لیے ضروری ہے کہ اس کے بغیر پروگرام مکمل نہیں ہوتا۔</div>
+   </div>
+   <div class="grid">
+     <div><b style="font-size:11px;color:#b00020">💻 CODE EXAMPLE</b><pre>${d.code}</pre></div>
+     <div><b style="font-size:11px;color:#2d8a3e">👁️ VIEW / OUTPUT EXAMPLE</b><div class="out">${d.out.replace(/\n/g,'<br>')}</div></div>
+   </div>
+   </div>`;
+ });
+}
+function setLang(l){
+ document.getElementById('hEn').style.display=l==='en'?'block':'none';
+ document.getElementById('hUr').style.display=l==='ur'?'block':'none';
+ document.getElementById('en').style.background=l==='en'?'#ffeb3b':'#fff';
+ document.getElementById('ur').style.background=l==='ur'?'#ffeb3b':'#fff';
+}
+render();
+</script>
+</body>
+</html>

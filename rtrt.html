@@ -1,0 +1,58 @@
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+function closeLightbox() {
+            modal.style.display = 'none';
+        }
+
+        // ماڈل کے باہر کلک کرنے پر بھی لائٹ باکس بند ہو جائے
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                closeLightbox();
+            }
+
+        // سبسکرائب ماڈل فنکشنز
+        const subModal = document.getElementById('subscribeModal');
+
+        function openSubscribeModal(event) {
+            event.preventDefault();
+            subModal.style.display = 'flex';
+        }
+
+        function closeSubscribeModal() {
+            subModal.style.display = 'none';
+        }
+
+        subModal.addEventListener('click', function(e) {
+            if (e.target === subModal) {
+                closeSubscribeModal();
+            }
+        });
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('subscriberEmail').value;
+            alert(`Shukriya! Aapka email (${emailInput}) kamyabi ke sath register ho gaya hai.`);
+            document.getElementById('subscribeForm').reset();
+            closeSubscribeModal();
+        }
+    </script>
+</body>
+</html>

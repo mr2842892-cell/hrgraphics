@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Packaging Manufacturing Company</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f6f8fb;color:#222;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+img{object-fit:cover}
+
+.top-nav{background:#fff;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:0;z-index:100}
+.logo{font-weight:900;color:#0a1931;font-size:18px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.logo span{color:#ff6a00}
+.menu{display:flex;gap:20px;font-size:13.5px;align-items:center}
+.menu a{cursor:pointer;font-weight:600;transition:0.2s}
+.menu a:hover{color:#ff6a00}
+.btn-orange{background:#ff6a00;color:#fff;border:0;padding:9px 18px;border-radius:6px;cursor:pointer;font-weight:700;transition:0.2s}
+.btn-orange:hover{opacity:0.9;transform:translateY(-1px)}
+.hamburger{display:none;font-size:22px;cursor:pointer}
+
+/* Hero */
+.hero{background:#0a1931;color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:50px 5%;gap:30px}
+.hero h1{font-size:38px;line-height:1.2;font-weight:800}
+.hero h1 span{color:#ff6a00}
+.hero p{font-size:14px;margin:12px 0;opacity:.85;line-height:1.5}
+.hero img{width:100%;border-radius:12px;height:320px}
+.hero-btns{display:flex;gap:12px;margin-top:16px}
+.btn-outline{border:1px solid #fff;background:transparent;color:#fff;padding:9px 18px;border-radius:6px;cursor:pointer;font-weight:600;transition:0.2s}
+.btn-outline:hover{background:rgba(255,255,255,0.1)}
+.features-row{display:flex;gap:18px;margin-top:22px;font-size:12px;flex-wrap:wrap}
+.features-row div{display:flex;align-items:center;gap:6px;font-weight:500}
+
+/* Sections */
+.section{padding:40px 5%;background:#fff;margin:20px 5%;border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,0.03)}
+.section.dark{background:#0a1931;color:#fff}
+.section h2{font-size:24px;margin-bottom:8px;font-weight:800}
+.section p.sub{font-size:13.5px;color:#666;margin-bottom:20px;line-height:1.5}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.stats{display:flex;gap:25px;margin-top:20px}
+.stats b{font-size:24px;color:#ff6a00}
+.cards-4,.products-4{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px}
+.card{border:1px solid #eee;border-radius:12px;padding:15px;text-align:center;background:#fff;transition:0.3s;cursor:pointer}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.08)}
+.card img{width:100%;height:110px;object-fit:cover;background:#fafafa;border-radius:8px}
+.card h4{font-size:14px;margin-top:10px;font-weight:700}
+.card small{font-size:11.5px;color:#777}
+.industry-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ind-box{display:flex;gap:12px;align-items:center;border:1px solid #eee;padding:12px;border-radius:10px;font-size:13px;background:#fafbfc;font-weight:600}
+.ind-icon{width:38px;height:38px;background:#fff0e6;color:#ff6a00;display:flex;align-items:center;justify-content:center;border-radius:50%;font-weight:900;flex-shrink:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px}
+.step{background:#f6f8fb;padding:18px;border-radius:10px;text-align:center;font-size:12.5px;border:1px solid #edf2f7}
+.step b{display:block;margin:6px 0;font-size:13.5px;color:#0a1931}
+
+.quote{background:#0a1931;color:#fff;border-radius:14px;padding:30px;display:grid;grid-template-columns:1fr 380px;gap:30px;align-items:center}
+.form-box{background:#fff;padding:20px;border-radius:12px;color:#111;box-shadow:0 10px 30px rgba(0,0,0,0.2)}
+.form-box b{display:block;font-size:16px;margin-bottom:10px;color:#0a1931}
+.form-box input,.form-box textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin:8px 0;font-size:12.5px;outline:none;transition:0.2s}
+.form-box input:focus,.form-box textarea:focus{border-color:#ff6a00}
+
+/* Professional Footer */
+footer{background:#061022;color:#a0aec0;padding:40px 5% 20px;font-size:13px;border-top:4px solid #ff6a00}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:30px;padding-bottom:30px;border-bottom:1px solid rgba(255,255,255,0.1)}
+.footer-col b{color:#fff;display:block;margin-bottom:12px;font-size:15px}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px}
+.footer-col ul li a{color:#a0aec0;transition:0.2s}
+.footer-col ul li a:hover{color:#ff6a00}
+.designer-credit{display:flex;justify-content:space-between;align-items:center;padding-top:25px;font-size:12px;flex-wrap:wrap;gap:10px}
+.designer-credit b{color:#ff6a00}
+
+/* WhatsApp Floating */
+#wa{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:9999;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:0.3s}
+#wa:hover{transform:scale(1.1)}
+#wa img{width:34px}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;place-items:center;z-index:1000;padding:15px}
+.modal.active{display:grid}
+.modal-box{background:#fff;max-width:500px;width:100%;border-radius:14px;padding:25px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.3)}
+.modal-box h3{margin-bottom:12px;color:#0a1931}
+.modal-box input,.modal-box textarea{width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;margin:8px 0;font-size:13px}
+.close-modal{position:absolute;top:15px;right:20px;font-size:22px;cursor:pointer;color:#888}
+.close-modal:hover{color:#000}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding:30px 5%}
+.grid-2{grid-template-columns:1fr}
+.cards-4,.products-4,.steps,.industry-grid{grid-template-columns:1fr 1fr}
+.quote{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr 1fr}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,0.1);align-items:flex-start}
+.menu.show{display:flex}
+.hamburger{display:block}
+}
+@media(max-width:600px){
+.cards-4,.products-4,.steps,.industry-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">📦 Packaging <span>Company</span></div>
+  <div class="menu" id="navMenu">
+    <a onclick="scrollToSection('hero'); toggleMenu()">Home</a>
+    <a onclick="scrollToSection('aboutSec'); toggleMenu()">About</a>
+    <a onclick="scrollToSection('solutionsSec'); toggleMenu()">Services</a>
+    <a onclick="scrollToSection('productsSec'); toggleMenu()">Products</a>
+    <a onclick="scrollToSection('contactSec'); toggleMenu()">Contact</a>
+    <button class="btn-orange" onclick="openModal(); toggleMenu()">Get Quote</button>
+  </div>
+  <div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('show')">☰</div>
+</div>
+
+<!-- Hero -->
+<div class="hero" id="hero">
+  <div>
+    <small style="color:#ff6a00;font-weight:700;text-transform:uppercase;letter-spacing:1px">Custom Packaging Solutions</small>
+    <h1>Premium Packaging <br>for a Stronger <span>Tomorrow</span></h1>
+    <p>We design and manufacture high-quality, sustainable packaging solutions that protect your brand and fuel your growth.</p>
+    <div class="hero-btns">
+      <button class="btn-orange" onclick="scrollToSection('contactSec')">Discuss Your Project</button>
+      <button class="btn-outline" onclick="openModal()">Get a Quote</button>
+    </div>
+    <div class="features-row">
+      <div>✓ High Quality</div>
+      <div>✓ Custom Design</div>
+      <div>✓ Sustainable</div>
+      <div>✓ Fast Delivery</div>
+    </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1580674285054-bed31e145f59?w=600" alt="boxes">
+</div>
+
+<!-- Trusted Partner -->
+<div class="section" id="aboutSec">
+  <div class="grid-2">
+    <div>
+      <h2>Your Trusted Partner in Packaging Manufacturing</h2>
+      <p class="sub">We provide end-to-end packaging solutions from concept to delivery with focus on quality and sustainability.</p>
+      <div class="stats">
+        <div><b>16+</b><br>Years Exp.</div>
+        <div><b>500+</b><br>Clients</div>
+        <div><b>1M+</b><br>Boxes Made</div>
+      </div>
+      <br><button class="btn-orange" onclick="openModal()">Learn More →</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500" style="width:100%;border-radius:12px;height:300px" alt="factory">
+  </div>
+</div>
+
+<!-- Packaging Solutions -->
+<div class="section" id="solutionsSec">
+  <h2>Packaging Solutions for Every Industry</h2>
+  <p class="sub">Explore our core manufacturing categories tailored for global businesses.</p>
+  <div class="cards-4">
+    <div class="card" onclick="openModalItem('Corrugated Boxes')"><img src="https://images.unsplash.com/photo-1607344645866-009c320c5ab8?w=300"><h4>Corrugated Boxes</h4><small>Strong & Durable</small></div>
+    <div class="card" onclick="openModalItem('Rigid Boxes')"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=300"><h4>Rigid Boxes</h4><small>Luxury Packaging</small></div>
+    <div class="card" onclick="openModalItem('Pouches & Bags')"><img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=300"><h4>Pouches & Bags</h4><small>Flexible Solutions</small></div>
+    <div class="card" onclick="openModalItem('Custom Printing')"><img src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=300"><h4>Custom Printing</h4><small>Brand Identity</small></div>
+  </div>
+</div>
+
+<!-- Why Choose + Sustainable -->
+<div class="section dark grid-2">
+  <div>
+    <h2>Quality, Innovation & Sustainability</h2>
+    <p class="sub" style="color:#cbd5e1">We go beyond packaging, we create solutions that elevate your brand, protect your product and support a greener future.</p>
+    <div class="industry-grid" style="margin-top:10px">
+      <div class="ind-box" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:#fff"><div class="ind-icon">✓</div> Advanced Technology</div>
+      <div class="ind-box" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:#fff"><div class="ind-icon">✓</div> Custom Solutions</div>
+      <div class="ind-box" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1);color:#fff"><div class="ind-icon">✓</div> Eco-Friendly Options</div>
+    </div>
+  </div>
+  <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?w=500" style="width:100%;border-radius:12px;height:280px" alt="box">
+</div>
+
+<!-- Sustainable + Industry -->
+<div class="section">
+  <div class="grid-2">
+    <div>
+      <h2>Sustainable Packaging for a Greener Future</h2>
+      <p class="sub">We are committed to reducing environmental impact with recyclable and biodegradable practices.</p>
+      <button class="btn-outline" style="border-color:#0a1931;color:#0a1931" onclick="openModal()">Our Sustainability</button>
+    </div>
+    <img src="https://images.unsplash.com/photo-1582738411706-bfc8e691d1c2?w=500" style="width:100%;border-radius:12px;height:240px" alt="sustainable">
+  </div>
+
+  <h2 style="margin-top:35px">Packaging for Every Industry</h2>
+  <div class="industry-grid" style="margin-top:12px">
+    <div class="ind-box"><div class="ind-icon">🍔</div> Food & Beverage</div>
+    <div class="ind-box"><div class="ind-icon">🛒</div> E-commerce</div>
+    <div class="ind-box"><div class="ind-icon">💄</div> Cosmetics</div>
+    <div class="ind-box"><div class="ind-icon">👕</div> Apparel</div>
+    <div class="ind-box"><div class="ind-icon">💊</div> Pharmaceutical</div>
+    <div class="ind-box"><div class="ind-icon">🏠</div> Retail</div>
+  </div>
+
+  <h2 style="margin-top:35px">From Concept to Delivery</h2>
+  <div class="steps">
+    <div class="step">📝<b>1. Consultation</b>We discuss your needs</div>
+    <div class="step">🎨<b>2. Design & Prototyping</b>We create samples</div>
+    <div class="step">🏭<b>3. Production</b>High quality manufacturing</div>
+    <div class="step">🚚<b>4. On-Time Delivery</b>Fast & secure delivery</div>
+  </div>
+
+  <h2 id="productsSec" style="margin-top:35px">Popular Packaging Products</h2>
+  <div class="products-4" style="margin-top:12px">
+    <div class="card" onclick="openModalItem('Custom Printed Boxes')"><img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?w=300"><h4>Custom Printed Boxes</h4><small>Starting from $0.25</small></div>
+    <div class="card" onclick="openModalItem('Food Packaging')"><img src="https://images.unsplash.com/photo-1546554137-f86b9593a222?w=300"><h4>Food Packaging</h4><small>Starting from $0.15</small></div>
+    <div class="card" onclick="openModalItem('Mailing Boxes')"><img src="https://images.unsplash.com/photo-1589758438368-0ad531db3366?w=300"><h4>Mailing Boxes</h4><small>Starting from $0.40</small></div>
+    <div class="card" onclick="openModalItem('Retail Bags')"><img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=300"><h4>Retail Bags</h4><small>Starting from $0.10</small></div>
+  </div>
+</div>
+
+<!-- Quote Form + Footer -->
+<div class="section" id="contactSec" style="background:#0a1931">
+  <div class="quote">
+    <div>
+      <h2>Get a Custom Quote for Your Packaging Needs</h2>
+      <p class="sub" style="color:#cbd5e1">Talk to us, our team will help you find the perfect packaging solution tailored to your business.</p>
+      <div class="hero-btns">
+        <button class="btn-orange" onclick="openModal()">Request a Quote</button>
+        <button class="btn-outline" onclick="window.location.href='mailto:info@packaging.com'">Contact Us</button>
+      </div>
+    </div>
+    <div class="form-box">
+      <b>Request Quote</b>
+      <input type="text" id="qName" placeholder="Full Name">
+      <input type="email" id="qEmail" placeholder="Email Address">
+      <input type="tel" id="qPhone" placeholder="Phone Number">
+      <textarea id="qMsg" placeholder="Your Message" rows="3"></textarea>
+      <button class="btn-orange" style="width:100%;margin-top:6px" onclick="submitQuoteForm()">Get Quote Now</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <b>📦 Packaging Manufacturing Company</b>
+      <p style="color:#a0aec0;font-size:12.5px;line-height:1.5">Premium packaging solutions for every industry. Sustainable, durable and custom made to elevate your brand worldwide.</p>
+    </div>
+    <div class="footer-col">
+      <b>Quick Links</b>
+      <ul>
+        <li><a onclick="scrollToSection('hero')">Home Us</a></li>
+        <li><a onclick="scrollToSection('aboutSec')">About Us</a></li>
+        <li><a onclick="scrollToSection('solutionsSec')">Services</a></li>
+        <li><a onclick="scrollToSection('productsSec')">Products</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <b>Contact Info</b>
+      <ul>
+        <li>Phone: +92 300 1234567</li>
+        <li>Email: info@packaging.com</li>
+        <li>Location: Pir Goth, Pakistan</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <b>Follow Us</b>
+      <ul>
+        <li><a href="#" target="_blank">Facebook</a></li>
+        <li><a href="#" target="_blank">Instagram</a></li>
+        <li><a href="#" target="_blank">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="designer-credit">
+    <div>&copy; 2026 Packaging Manufacturing Company. All rights reserved.</div>
+    <div>Designed with professionalism by <b>HR Graphics</b> 🚀</div>
+  </div>
+</footer>
+
+<!-- MODAL POPUP -->
+<div class="modal" id="quoteModal" onclick="if(event.target==this)closeModal()">
+  <div class="modal-box">
+    <span class="close-modal" onclick="closeModal()">&times;</span>
+    <h3 id="modalTitle">Request Custom Quote</h3>
+    <p style="font-size:12.5px;color:#666;margin-bottom:12px">Fill out your details below and our packaging experts will get back to you instantly.</p>
+    <input type="text" id="mName" placeholder="Your Full Name">
+    <input type="email" id="mEmail" placeholder="Your Email Address">
+    <input type="tel" id="mPhone" placeholder="Your Phone Number">
+    <textarea id="mDetails" placeholder="Project details or box size/quantity..." rows="3"></textarea>
+    <button class="btn-orange" style="width:100%;margin-top:10px" onclick="submitModalForm()">Submit Inquiry</button>
+  </div>
+</div>
+
+<!-- WhatsApp Floating -->
+<a href="https://wa.me/923001234567?text=Hello%20Packaging%20Company" target="_blank" id="wa">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<script>
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el){
+    el.scrollIntoView({behavior:'smooth'});
+  }
+}
+
+function toggleMenu(){
+  document.getElementById('navMenu').classList.remove('show');
+}
+
+function openModal(itemTitle="Request Custom Quote"){
+  document.getElementById('modalTitle').innerText = itemTitle;
+  document.getElementById('quoteModal').classList.add('active');
+}
+
+function openModalItem(productName){
+  openModal('Inquiry for ' + productName);
+}
+
+function closeModal(){
+  document.getElementById('quoteModal').classList.remove('active');
+}
+
+function submitQuoteForm(){
+  const name = document.getElementById('qName').value.trim();
+  const email = document.getElementById('qEmail').value.trim();
+  const phone = document.getElementById('qPhone').value.trim();
+  
+  if(!name || !email || !phone){
+    alert('Please fill in your name, email, and phone number.');
+    return;
+  }
+  alert('Thank you, ' + name + '! Your quote request has been received successfully. Our team will contact you shortly.');
+  document.getElementById('qName').value = '';
+  document.getElementById('qEmail').value = '';
+  document.getElementById('qPhone').value = '';
+  document.getElementById('qMsg').value = '';
+}
+
+function submitModalForm(){
+  const name = document.getElementById('mName').value.trim();
+  const email = document.getElementById('mEmail').value.trim();
+  
+  if(!name || !email){
+    alert('Please provide at least your name and email.');
+    return;
+  }
+  alert('Thank you, ' + name + '! Your inquiry has been submitted successfully.');
+  closeModal();
+  document.getElementById('mName').value = '';
+  document.getElementById('mEmail').value = '';
+  document.getElementById('mPhone').value = '';
+  document.getElementById('mDetails').value = '';
+}
+</script>
+</body>
+</html>

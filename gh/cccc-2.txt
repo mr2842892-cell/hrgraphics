@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Ayesha Graphics</title>
+    <style>
+        /* General Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Form Container Box */
+        .contact-container {
+            background: #ffffff;
+            padding: 35px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            text-align: center;
+            font-size: 28px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* Labels */
+        label {
+            font-weight: 600;
+            color: #34495e;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        /* Input Fields, Select, and Textarea */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ccd1d9;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            color: #333;
+            transition: all 0.3s ease;
+            background-color: #fafbfc;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #3498db;
+            background-color: #fff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        /* Buttons Container */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.1s ease;
+        }
+
+        button[type="submit"] {
+            background-color: #25d366; /* WhatsApp Green */
+            color: white;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #1ebe5d;
+        }
+
+        button[type="reset"] {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        button[type="reset"]:hover {
+            background-color: #c0392b;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+<div class="contact-container">
+    <h2>Ayesha Graphics</h2>
+
+    <form id="whatsappForm" onsubmit="sendToWhatsApp(event)">
+
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+        <br><br>
+
+        <label for="phone">Contact Number:</label>
+        <input type="tel" id="phone" name="phone" placeholder="Enter your contact number" required>
+        <br><br>
+
+        <label for="service">Select Service:</label>
+        <select id="service" name="service" required>
+            <option value="">-- Select a Service --</option>
+            <option value="Logo Design">Logo Design</option>
+            <option value="Visiting Card Design">Visiting Card Design</option>
+            <option value="Website Design">Website Design</option>
+            <option value="Social Media Post Design">Social Media Post Design</option>
+            <option value="Banner Design">Banner Design</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        <label for="message">Your Message:</label>
+        <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        <br><br>
+
+        <div class="button-group">
+            <button type="submit">Send to WhatsApp</button>
+            <button type="reset">Reset</button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    function sendToWhatsApp(event) {
+        event.preventDefault(); // Form reload hone se rokay ga
+
+        // Values get karein
+        let name = document.getElementById('name').value;
+        let email = document.getElementById('email').value;
+        let phone = document.getElementById('phone').value;
+        let service = document.getElementById('service').value;
+        let message = document.getElementById('message').value;
+
+        // WhatsApp number (HR Graphics)
+        let whatsappNumber = "923283285901"; 
+
+        // Message format banayein
+        let url = `https://wa.me/${whatsappNumber}?text=` +
+            `*New Inquiry - Ayesha Graphics*%0A%0A` +
+            `*Full Name:* ${encodeURIComponent(name)}%0A` +
+            `*Email:* ${encodeURIComponent(email)}%0A` +
+            `*Contact Number:* ${encodeURIComponent(phone)}%0A` +
+            `*Selected Service:* ${encodeURIComponent(service)}%0A` +
+            `*Message:* ${encodeURIComponent(message)}`;
+
+        // WhatsApp open karein
+        window.open(url, '_blank').focus();
+    }
+</script>
+
+</body>
+</html>

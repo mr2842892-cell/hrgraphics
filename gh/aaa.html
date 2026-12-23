@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HR Graphics - Job Application</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#e8efff;padding:15px}
+.main-box{max-width:750px;margin:auto;background:white;border-radius:20px;overflow:hidden;box-shadow:0 15px 40px rgba(10,45,107,0.15)}
+.header{background:linear-gradient(135deg,#0a2a6b,#2a5db0);padding:30px;text-align:center;color:white}
+.header img{width:130px;background:white;border-radius:15px;padding:10px;margin-bottom:10px}
+.form-body{padding:30px}
+.upload-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-bottom:20px}
+.upload-card{border:2px dashed #2a5db0;background:#f3f7ff;border-radius:12px;padding:18px;text-align:center}
+.upload-card label{font-weight:bold;color:#0a2a6b;display:block;margin-bottom:8px}
+.preview{width:80px;height:80px;border-radius:50%;object-fit:cover;margin:10px auto;display:none;border:3px solid #2a5db0}
+label.main{font-weight:bold;color:#0a2a6b;margin-top:12px;display:block;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #b6c9e8;border-radius:10px;background:#f8fbff;margin-top:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.btn-area{display:flex;gap:12px;margin-top:25px}
+.btn{flex:1;padding:14px;border:none;border-radius:10px;font-weight:bold;cursor:pointer}
+.btn-reset{background:#ddd}
+.btn-apply{background:#0a2a6b;color:white}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="main-box">
+<div class="header">
+<img src="../images/hr3.jpg" alt="HR GRAPHICS">
+<h1>HR GRAPHICS</h1>
+<p>Graphics & Web Development</p>
+<h2 style="margin-top:10px">Job Application Form</h2>
+</div>
+<div class="form-body">
+<form onsubmit="return submitHR(event)">
+<div class="upload-grid">
+<div class="upload-card">
+<label>📷 Upload Your Image *</label>
+<input type="file" id="userImage" accept="image/*" required onchange="previewImg(this)">
+<img id="imgPreview" class="preview">
+</div>
+<div class="upload-card">
+<label>📄 Upload Your CV *</label>
+<input type="file" id="userCV" accept="image/*,.pdf,.doc,.docx" required>
+<div id="cvName" style="font-size:12px;color:#0a2a6b;margin-top:8px"></div>
+<img id="cvPreview" class="preview" style="display: none;">
+</div>
+
+</div>
+<label class="main">Full Name *</label><input type="text" id="name" required placeholder="Enter full name">
+<div class="row"><div><label class="main">Email *</label><input type="email" id="email" required></div><div><label class="main">Phone *</label><input type="tel" id="phone" required></div></div>
+<label class="main">Gender *</label><div style="margin:8px 0"><input type="radio" name="gender" value="Male" required> Male <input type="radio" name="gender" value="Female" required> Female</div>
+<div class="row"><div><label class="main">Position *</label><select id="position" required><option value="">--Select--</option><option>Logo Designer</option><option>Visiting Card Designer</option><option>Website Designer</option><option>Social Media Designer</option><option>Banner Designer</option></select></div><div><label class="main">Experience *</label><select id="exp" required><option>Fresh</option><option>1 Year</option><option>2 Years</option><option>3+ Years</option></select></div></div>
+<label class="main">Portfolio Link</label><input type="url" id="portfolio" placeholder="https://behance.net/...">
+<label class="main">About Yourself</label><textarea id="about" rows="4"></textarea>
+<div class="btn-area"><button type="reset" class="btn btn-reset">Reset</button><button type="submit" class="btn btn-apply">Apply Now → Get PDF</button></div>
+</form>
+</div>
+</div>
+<script>
+function previewImg(i){let r=new FileReader();r.onload=function(e){let p=document.getElementById('imgPreview');p.src=e.target.result;p.style.display='block';};r.readAsDataURL(i.files[0]);}
+document.getElementById('userCV').addEventListener('change',function(){document.getElementById('cvName').innerText=this.files[0]?"✓ "+this.files[0].name:"";});
+function submitHR(e){e.preventDefault();let n=document.getElementById("name").value,e2=document.getElementById("email").value,p=document.getElementById("phone").value,g=document.querySelector('input[name="gender"]:checked').value,po=document.getElementById("position").value,ex=document.getElementById("exp").value,pf=document.getElementById("portfolio").value||"Not Provided",ab=document.getElementById("about").value||"Not Provided",img=document.getElementById("userImage").files[0],cv=document.getElementById("userCV").files[0];const{jsPDF}=window.jspdf;const doc=new jsPDF();doc.setFillColor(10,42,107);doc.rect(0,0,210,30,'F');doc.setTextColor(255,255,255);doc.text("HR GRAPHICS - Job Application",20,18);doc.setTextColor(0,0,0);doc.setFontSize(11);let y=45;doc.text(`Name: ${n}`,20,y);y+=7;doc.text(`Email: ${e2}`,20,y);y+=7;doc.text(`Phone: ${p}`,20,y);y+=7;doc.text(`Gender: ${g} | Position: ${po} | Exp: ${ex}`,20,y);y+=7;doc.text(`Portfolio: ${pf}`,20,y);y+=7;doc.text(`CV: ${cv.name}`,20,y);y+=10;doc.text(`About: ${ab}`,20,y);function go(){doc.save(`${n}_HR_Application.pdf`);let num="923283285901";let msg=`*HR GRAPHICS Application*%0AName:${n}%0AEmail:${e2}%0APhone:${p}%0AGender:${g}%0APosition:${po}%0AExp:${ex}%0APortfolio:${pf}%0ACV:${cv.name}%0AAbout:${ab}`;window.open("https://wa.me/"+num+"?text="+msg,"_blank");}if(img){let rd=new FileReader();rd.onload=function(ev){try{doc.addImage(ev.target.result,"JPEG",150,40,40,40);}catch(e){}go();};rd.readAsDataURL(img);}else{go();}return false;}
+</script>
+</body>
+</html>

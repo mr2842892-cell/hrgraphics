@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARN CSS BY HR GRAPHICS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#f5f7ff}
+header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,0.08);position:sticky;top:0;z-index:99}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-area img{width:60px;height:60px;border-radius:14px;object-fit:cover;background:linear-gradient(135deg,#0a1a9c,#ff2a6d);padding:3px}
+.logo-area h2{color:#0a1a9c;line-height:1.1} .logo-area h2 span{color:#ff2a6d;display:block;font-size:13px;letter-spacing:2px}
+.hero{background:linear-gradient(135deg,#0a1a9c,#7a11ff 60%,#ff2a6d);color:#fff;text-align:center;padding:50px 5%}
+.hero h1{font-size:44px}
+.container{padding:0 5% 30px 5%}
+ /* --- نیویگیشن بار (گلاس مورفزم) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+/* INTRO CSS */
+.intro{background:#fff;border-radius:22px;padding:28px;margin:25px 0;box-shadow:0 10px 30px rgba(0,0,0,0.07);border-right:8px solid #0a1a9c}
+.intro h2{color:#0a1a9c;font-size:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.box{border-radius:14px;padding:16px;line-height:1.9;font-size:13.5px;border:1px solid}
+.en{background:#eef1ff;border-color:#cbd3ff} 
+.ur{font-family:'Noto Nastaliq Urdu';direction:rtl;text-align:right;font-size:20px;line-height:2.2;background:#fff8e6;border-color:#ffe2a0}
+
+/* TYPE INTRO */
+.type-intro{background:#fff;border-radius:22px;padding:26px;margin:30px 0;box-shadow:0 12px 35px rgba(0,0,0,0.07)}
+.type-intro.inline{border-top:8px solid #ff2a6d} .type-intro.internal{border-top:8px solid #0a1a9c} .type-intro.external{border-top:8px solid #2d8a3e}
+.type-intro h2{font-size:26px;margin-bottom:12px}
+
+/* EXAMPLES */
+.example-section{background:#fff;border-radius:20px;padding:24px;margin:30px 0;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+.example-section h2{font-size:24px;color:#fff;padding:12px 18px;border-radius:12px;margin-bottom:18px}
+.example-section.inline h2{background:linear-gradient(90deg,#ff2a6d,#ff6a00)}
+.example-section.internal h2{background:linear-gradient(90deg,#0a1a9c,#7a11ff)}
+.example-section.external h2{background:linear-gradient(90deg,#0a7a1a,#2d8a3e)}
+
+.card{border:1px solid #e5e7ff;border-radius:14px;padding:16px;margin:14px 0;display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px}
+@media(max-width:800px){.card{grid-template-columns:1fr}}
+pre{background:#111;color:#7CFF7C;padding:14px;border-radius:10px;font-size:11.5px;font-family:'JetBrains Mono';white-space:pre-wrap}
+.view{border:2px dashed #8a90ff;background:#fafaff;border-radius:10px;padding:16px;min-height:70px}
+.label{font-size:11px;font-weight:800;margin-bottom:6px;letter-spacing:0.5px}
+footer{background:#080e3a;color:#fff;text-align:center;padding:28px;margin-top:30px} footer b{color:#ffeb3b;font-size:18px}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+   <!-- نیویگیشن بار -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr1.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self">Home</a></li>
+            
+            <li><a href="learnhtml.html" target="_self">learnhtml</a></li>
+            <li><a href="learncss.html" target="_self" class="active">Learncss</a></li>
+            
+             <li><a href="learnjava.html" target="_self">LearnJava</a></li>
+        </ul>
+    </nav>
+
+
+<header>
+<div class="logo-area">
+<img src="images/hr3.jpg" onerror="this.src='https://via.placeholder.com/60?text=HR'" alt="HR Graphics Logo">
+<h2>HR GRAPHICS <span>LEARN CSS</span></h2>
+</div>
+<div style="font-weight:800;color:#ff2a6d">CSS COURSE</div>
+</header>
+
+<div class="hero">
+<h1>LEARN CSS BY HR GRAPHICS</h1>
+<p style="margin-top:10px">Complete CSS Course - From Introduction to All Types with Examples and Live View</p>
+<p style="font-family:'Noto Nastaliq Urdu';font-size:22px;margin-top:6px">مکمل سی ایس ایس کورس - تعارف سے تمام اقسام تک مثال اور لائیو ویو کے ساتھ</p>
+</div>
+
+<div class="container">
+
+<!-- CSS INTRODUCTION -->
+<div class="intro">
+<h2>📖 CSS کیا ہے؟ - What is CSS?</h2>
+<div class="grid2">
+<div class="box en">
+<b>What is CSS?</b><br>
+CSS stands for Cascading Style Sheets. HTML is the skeleton of a website (body structure), CSS is its clothes, colors, and beauty. Without CSS, a website is just black and white text.<br><br>
+<b>When was it made?</b><br>
+Created by Håkon Wium Lie in 1994 at CERN with Tim Berners-Lee. First version in 1996.<br><br>
+<b>How many types?</b><br>
+There are 3 types of CSS:<br>
+1. Inline CSS<br>
+2. Internal CSS<br>
+3. External CSS
+</div>
+<div class="box ur">
+<b>سی ایس ایس کیا ہے؟</b><br>
+CSS کا مطلب ہے Cascading Style Sheets۔ HTML ویب سائٹ کا ڈھانچہ ہے (جیسے جسم کی ہڈیاں)، CSS اس کے کپڑے، رنگ اور خوبصورتی ہے۔ CSS کے بغیر ویب سائٹ صرف کالی سفید تحریر ہوتی ہے۔<br><br>
+<b>کب بنی؟</b><br>
+1994 میں Håkon Wium Lie نے CERN میں Tim Berners-Lee کے ساتھ بنائی۔ پہلا ورژن 1996 میں آیا۔<br><br>
+<b>کتنی قسمیں ہیں؟</b><br>
+CSS کی 3 قسمیں ہیں:<br>
+1. ان لائن سی ایس ایس<br>
+2. انٹرنل سی ایس ایس<br>
+3. ایکسٹرنل سی ایس ایس
+</div>
+</div>
+</div>
+
+<!-- INLINE INTRO -->
+<div class="type-intro inline">
+<h2 style="color:#ff2a6d">1. INLINE CSS کیا ہے؟ - مکمل تعارف</h2>
+<div class="grid2">
+<div class="box en">
+<b>What is Inline CSS?</b><br>
+CSS written directly inside HTML tag using style="" attribute.<br><br>
+<b>How to use?</b><br>
+&lt;tag style="property: value;"&gt; Example: &lt;h1 style="color:red;"&gt;<br><br>
+<b>Why use?</b><br>
+1. For quick test of one element.<br>
+2. For email templates where external CSS doesn't work.<br>
+3. Highest priority - overrides internal and external.<br>
+Disadvantage: You have to write again and again for every tag, time wasted.
+</div>
+<div class="box ur">
+<b>ان لائن سی ایس ایس کیا ہے؟</b><br>
+وہ سی ایس ایس جو ایچ ٹی ایم ایل کے ٹیگ کے اندر ہی style="" میں لکھی جائے۔<br><br>
+<b>کیسے استعمال ہوتا ہے؟</b><br>
+&lt;ٹیگ style="خصوصیت: ویلیو;"&gt; مثال: &lt;h1 style="color:red;"&gt;<br><br>
+<b>کیوں استعمال ہوتا ہے؟</b><br>
+1. ایک چیز کو فوری چیک کرنے کے لیے۔<br>
+2. ای میل ٹیمپلیٹ میں جہاں ایکسٹرنل نہیں چلتی۔<br>
+3. سب سے زیادہ ترجیح - انٹرنل اور ایکسٹرنل کو ختم کر دیتا ہے۔<br>
+نقصان: ہر ٹیگ کے لیے بار بار لکھنا پڑتا ہے، وقت ضائع ہوتا ہے۔
+</div>
+</div>
+</div>
+
+<!-- INTERNAL INTRO -->
+<div class="type-intro internal">
+<h2 style="color:#0a1a9c">2. INTERNAL CSS کیا ہے؟ - مکمل تعارف</h2>
+<div class="grid2">
+<div class="box en">
+<b>What is Internal CSS?</b><br>
+CSS written inside HTML file in &lt;head&gt; section inside &lt;style&gt; tag.<br><br>
+<b>How to use?</b><br>
+&lt;head&gt; &lt;style&gt; h1 { color: blue; } &lt;/style&gt; &lt;/head&gt;<br><br>
+<b>Why use?</b><br>
+1. To style a single whole page at once.<br>
+2. Best for learning CSS.<br>
+3. All h1, p, body styled together without repeating.<br>
+Disadvantage: If you have 10 pages, you must copy to all 10 pages.
+</div>
+<div class="box ur">
+<b>انٹرنل سی ایس ایس کیا ہے؟</b><br>
+وہ سی ایس ایس جو ایچ ٹی ایم ایل فائل کے ہیڈ میں &lt;style&gt; ٹیگ کے اندر لکھی جائے۔<br><br>
+<b>کیسے استعمال ہوتا ہے؟</b><br>
+&lt;head&gt; &lt;style&gt; h1 { color: blue; } &lt;/style&gt; &lt;/head&gt;<br><br>
+<b>کیوں استعمال ہوتا ہے؟</b><br>
+1. ایک پورے پیج کو ایک ساتھ اسٹائل کرنے کے لیے۔<br>
+2. سیکھنے کے لیے بہترین۔<br>
+3. تمام h1, p, body ایک ساتھ اسٹائل ہو جاتے ہیں بار بار لکھے بغیر۔<br>
+نقصان: اگر 10 پیج ہوں تو 10 میں کاپی کرنا پڑتا ہے۔
+</div>
+</div>
+</div>
+
+<!-- EXTERNAL INTRO -->
+<div class="type-intro external">
+<h2 style="color:#2d8a3e">3. EXTERNAL CSS کیا ہے؟ - مکمل تعارف</h2>
+<div class="grid2">
+<div class="box en" style="background:#f0fff0;border-color:#b3e0b3">
+<b>What is External CSS?</b><br>
+CSS written in a separate file named style.css and linked with HTML using &lt;link&gt; tag.<br><br>
+<b>How to use?</b><br>
+File 1: style.css -> h1 { color: green; }<br>
+File 2: index.html -> &lt;link rel="stylesheet" href="style.css"&gt; in &lt;head&gt;<br><br>
+<b>Why use?</b><br>
+1. One file controls 100 pages - time saved.<br>
+2. Fast loading, Google likes it.<br>
+3. Professional method - 99% websites use this including Google, Facebook, YouTube.<br>
+This is the best method.
+</div>
+<div class="box ur">
+<b>ایکسٹرنل سی ایس ایس کیا ہے؟</b><br>
+وہ سی ایس ایس جو الگ فائل میں لکھی جائے جس کا نام style.css ہو اور &lt;link&gt; سے جوڑی جائے۔<br><br>
+<b>کیسے استعمال ہوتا ہے؟</b><br>
+فائل 1: style.css -> h1 { color: green; }<br>
+فائل 2: index.html -> &lt;link rel="stylesheet" href="style.css"&gt; ہیڈ میں<br><br>
+<b>کیوں استعمال ہوتا ہے؟</b><br>
+1. ایک فائل سے 100 پیج کنٹرول - وقت بچتا ہے۔<br>
+2. تیز لوڈنگ، گوگل اس کو پسند کرتا ہے۔<br>
+3. پروفیشنل طریقہ - 99% ویب سائٹس یہی استعمال کرتی ہیں جیسے گوگل، فیس بک، یوٹیوب۔<br>
+یہ سب سے بہترین طریقہ ہے۔
+</div>
+</div>
+</div>
+
+<!-- INLINE EXAMPLES -->
+<div class="example-section inline">
+<h2>INLINE CSS کے Examples - مثال اور View کے ساتھ</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - H1 Example (Inline)</div><pre>&lt;h1 style="color: red; 
+         background: yellow; 
+         text-align: center;
+         padding: 15px;"&gt;
+  یہ H1 کی مثال ہے
+&lt;/h1&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><h1 style="color:red;background:yellow;text-align:center;padding:15px;margin:0;font-family:'Noto Nastaliq Urdu';">یہ H1 کی مثال ہے</h1></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Body Example (Inline not possible but style on div)</div><pre>&lt;div style="background-color: lightblue;
+            padding: 20px;
+            border: 2px solid blue;"&gt;
+  یہ Body جیسا Div ہے
+&lt;/div&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><div style="background:lightblue;padding:20px;border:2px solid blue;border-radius:8px">یہ Body جیسا Div ہے - Background lightblue</div></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Paragraph Example</div><pre>&lt;p style="color: green;
+        font-size: 20px;
+        border-left: 5px solid green;
+        padding-left: 10px;"&gt;
+  یہ پیراگراف کی مثال ہے
+&lt;/p&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><p style="color:green;font-size:20px;border-left:5px solid green;padding-left:10px;margin:0;font-family:'Noto Nastaliq Urdu';">یہ پیراگراف کی مثال ہے</p></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Button Example</div><pre>&lt;button style="background: #0a1a9c;
+               color: white;
+               padding: 12px 25px;
+               border-radius: 8px;
+               border: none;"&gt;
+  کلک کریں
+&lt;/button&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><button style="background:#0a1a9c;color:white;padding:12px 25px;border-radius:8px;border:none;font-family:'Noto Nastaliq Urdu';">کلک کریں</button></div></div>
+</div>
+</div>
+
+<!-- INTERNAL EXAMPLES -->
+<div class="example-section internal">
+<h2>INTERNAL CSS کے Examples - Body, Paragraph, Background, Animation, Form</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - Body + H1 + P (Internal)</div><pre>&lt;head&gt;
+&lt;style&gt;
+  body {
+    background: #f0f0ff;
+    font-family: sans-serif;
+  }
+  h1 {
+    color: #0a1a9c;
+    text-align: center;
+    border-bottom: 3px solid #0a1a9c;
+  }
+  p {
+    color: #333;
+    background: white;
+    padding: 12px;
+    border-radius: 8px;
+  }
+&lt;/style&gt;
+&lt;/head&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view" style="background:#f0f0ff"><h1 style="color:#0a1a9c;text-align:center;border-bottom:3px solid #0a1a9c;padding-bottom:8px;margin:0 0 10px 0;font-family:'Noto Nastaliq Urdu';">Body اور H1</h1><p style="color:#333;background:white;padding:12px;border-radius:8px;margin:0">یہ پیراگراف internal سے اسٹائل ہوا ہے</p></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Background Color Example</div><pre>&lt;style&gt;
+  .bg-box {
+    background: linear-gradient(90deg, #0a1a9c, #ff2a6d);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+  }
+&lt;/style&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><div style="background:linear-gradient(90deg,#0a1a9c,#ff2a6d);color:white;padding:25px;border-radius:12px;text-align:center">Gradient Background - Internal</div></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Animation Example</div><pre>&lt;style&gt;
+  @keyframes move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(150px); }
+  }
+  .ball {
+    width: 50px;
+    height: 50px;
+    background: #ff2a6d;
+    border-radius: 50%;
+    animation: move 2s infinite alternate;
+  }
+&lt;/style&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><div style="background:#f0f0ff;padding:10px;border-radius:8px"><div style="width:50px;height:50px;background:#ff2a6d;border-radius:50%;animation:animMove 2s infinite alternate"></div></div><style>@keyframes animMove{0%{transform:translateX(0)}100%{transform:translateX(150px)}}</style></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Form Example</div><pre>&lt;style&gt;
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0a1a9c;
+    border-radius: 8px;
+    margin-bottom: 10px;
+  }
+  button {
+    background: #0a1a9c;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: none;
+  }
+&lt;/style&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><input style="width:100%;padding:10px;border:2px solid #0a1a9c;border-radius:8px;margin-bottom:10px;box-sizing:border-box" placeholder="نام لکھیں"><button style="background:#0a1a9c;color:white;width:100%;padding:12px;border-radius:8px;border:none">جمع کریں</button></div></div>
+</div>
+</div>
+
+<!-- EXTERNAL EXAMPLES -->
+<div class="example-section external">
+<h2>EXTERNAL CSS کے Examples - الگ فائل سے</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - External Body</div><pre>/* File: style.css */
+body {
+  background: #fff8e6;
+  margin: 0;
+}
+h1 {
+  color: white;
+  background: #2d8a3e;
+  padding: 20px;
+  text-align: center;
+}</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view" style="background:#fff8e6"><h1 style="color:white;background:#2d8a3e;padding:20px;text-align:center;margin:0;border-radius:8px">External سے Body اور H1</h1></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - External Paragraph + Background</div><pre>/* style.css */
+p {
+  background: white;
+  border-right: 6px solid #2d8a3e;
+  padding: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><p style="background:white;border-right:6px solid #2d8a3e;padding:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);margin:0">یہ پیراگراف external فائل سے آیا ہے</p></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - External Animation + Form</div><pre>/* style.css */
+.form-box {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+.form-box input {
+  border: 2px solid #2d8a3e;
+}</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><div style="background:white;padding:20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.1)"><input style="width:100%;padding:10px;border:2px solid #2d8a3e;border-radius:8px;margin-bottom:10px;box-sizing:border-box" placeholder="External Form"><button style="width:100%;padding:12px;background:#2d8a3e;color:white;border:none;border-radius:8px">External Button</button></div></div></div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<h3>COPYRIGHT DESIGNED BY <b>HR GRAPHICS</b></h3>
+</footer>
+
+</body>
+</html>

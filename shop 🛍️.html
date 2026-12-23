@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopKart - Home</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f5f5f5}
+/* 1 Header */
+.header{background:#fff;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 5px rgba(0,0,0,0.05)}
+.logo{font-weight:900;font-size:22px;cursor:pointer;color:#111}
+.search{width:40%;display:flex;border:1px solid #ddd;border-radius:6px;overflow:hidden}
+.search input{flex:1;padding:8px 12px;border:0;outline:0}
+.search button{background:#111;color:#fff;padding:0 15px;border:0;cursor:pointer}
+.h-icons{display:flex;gap:15px;font-size:14px}
+.h-icons span{cursor:pointer;padding:5px 8px;border-radius:4px;transition:background 0.2s}
+.h-icons span:hover{background:#eee}
+/* 2 Navigation Bar */
+.nav{background:#fff;padding:10px 5%;display:flex;gap:20px;font-size:13px;border-top:1px solid #eee;overflow:auto;white-space:nowrap}
+.nav span{cursor:pointer;padding:4px 8px;border-radius:4px;transition:all 0.2s}
+.nav span:hover{background:#111;color:#fff}
+/* 3 Hero Section */
+.hero{margin:15px 5%;background:#eef3ff;border-radius:12px;display:flex;align-items:center;justify-content:space-between;padding:30px}
+.hero h1{font-size:28px;line-height:1.2}
+.hero p{font-size:13px;margin:8px 0}
+.btn-black{background:#111;color:#fff;padding:8px 18px;border-radius:6px;border:0;font-size:13px;cursor:pointer;transition:opacity 0.2s}
+.btn-black:hover{opacity:0.8}
+.hero img{width:45%;border-radius:10px}
+/* 4 Category Section */
+.section{margin:15px 5%;background:#fff;padding:15px;border-radius:10px}
+.cat-list{display:flex;justify-content:space-between;text-align:center;gap:10px;overflow:auto}
+.cat-list div{font-size:12px;cursor:pointer;min-width:70px}
+.cat-icon{width:50px;height:50px;background:#f2f2f2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 6px;font-size:22px;transition:transform 0.2s}
+.cat-list div:hover .cat-icon{transform:scale(1.1);background:#eef3ff}
+/* 5 & 7 Products */
+.sec-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sec-head small{cursor:pointer;color:#2563eb}
+.sec-head small:hover{text-decoration:underline}
+.products{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.prod{background:#fff;border:1px solid #eee;border-radius:8px;padding:10px;text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.prod img{width:100%;height:90px;object-fit:contain;background:#fafafa;border-radius:6px}
+.prod h4{font-size:12px;margin:6px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prod-footer{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.prod span{font-weight:700;font-size:13px}
+.add-cart-btn{background:#2563eb;color:#fff;border:0;padding:5px 10px;font-size:11px;border-radius:4px;cursor:pointer}
+.add-cart-btn:hover{background:#1d4ed8}
+/* 6 Promotional Banners */
+.banners{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.banner{border-radius:10px;padding:20px;display:flex;justify-content:space-between;align-items:center}
+.b1{background:#ffe9cc} .b2{background:#d6eef0}
+/* 8 Features */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;font-size:12px;padding:15px}
+.features b{display:block;font-size:13px}
+/* 9 Newsletter */
+.newsletter{background:#efe8ff;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
+.newsletter input{padding:8px 12px;border:1px solid #ddd;border-radius:6px;width:220px;outline:0}
+.sub-btn{background:#7c3aed;color:#fff;border:0;padding:8px 18px;border-radius:6px;cursor:pointer}
+.sub-btn:hover{opacity:0.9}
+/* 10 Footer */
+footer{background:#0f172a;color:#cbd5e1;padding:25px 5%;font-size:12px;margin-top:15px}
+.footer-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr 1fr;gap:15px;padding-bottom:20px;border-bottom:1px solid #1e293b}
+footer b{color:#fff;display:block;margin-bottom:8px;font-size:13px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:15px;flex-wrap:wrap;gap:10px}
+.footer-bottom span{color:#94a3b8}
+/* WhatsApp */
+#whatsapp-btn{position:fixed;bottom:20px;right:20px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,0.3);z-index:9999;transition:transform 0.2s}
+#whatsapp-btn:hover{transform:scale(1.05)}
+#whatsapp-btn img{width:34px;height:34px}
+@media(max-width:768px){.products{grid-template-columns:repeat(2,1fr)}.banners{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.hero{flex-direction:column} .hero img{width:100%;margin-top:15px}.newsletter{flex-direction:column;gap:10px;text-align:center}}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- 1 Header -->
+<div class="header">
+  <div class="logo" onclick="alert('Welcome to ShopKart!')">ShopKart</div>
+  <div class="search">
+    <input type="text" id="searchInput" placeholder="Search for products, brands and more...">
+    <button onclick="searchProducts()">🔍</button>
+  </div>
+  <div class="h-icons">
+    <span onclick="alert('Account feature coming soon!')">Account</span>
+    <span id="cartCount">Cart (0)</span>
+  </div>
+</div>
+
+<!-- 2 Navigation Bar -->
+<div class="nav">
+  <span onclick="filterCategory('All')">☰ All Categories</span>
+  <span onclick="filterCategory('Electronics')">Electronics</span>
+  <span onclick="filterCategory('Fashion')">Fashion</span>
+  <span onclick="filterCategory('Home')">Home & Living</span>
+  <span onclick="filterCategory('Beauty')">Beauty</span>
+  <span onclick="filterCategory('Sports')">Sports</span>
+  <span onclick="filterCategory('Toys')">Toys</span>
+  <span onclick="filterCategory('Books')">Books</span>
+  <span onclick="filterCategory('Offers')">Offers</span>
+</div>
+
+<!-- 3 Hero Section -->
+<div class="hero">
+  <div>
+    <small>NEW ARRIVALS</small>
+    <h1>Latest Gadgets<br>For a Smarter You</h1>
+    <p>Up to 40% Off on Electronics</p>
+    <button class="btn-black" onclick="alert('Redirecting to Shop...')">Shop Now →</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1498049794561-7780e7231666?w=600" alt="hero">
+</div>
+
+<!-- 4 Category Section -->
+<div class="section">
+  <div class="cat-list">
+    <div onclick="filterCategory('Electronics')"><div class="cat-icon">💻</div>Electronics</div>
+    <div onclick="filterCategory('Fashion')"><div class="cat-icon">👕</div>Fashion</div>
+    <div onclick="filterCategory('Home')"><div class="cat-icon">🛋️</div>Home</div>
+    <div onclick="filterCategory('Beauty')"><div class="cat-icon">💄</div>Beauty</div>
+    <div onclick="filterCategory('Sports')"><div class="cat-icon">⚽</div>Sports</div>
+    <div onclick="filterCategory('Toys')"><div class="cat-icon">🧸</div>Toys</div>
+    <div onclick="filterCategory('Books')"><div class="cat-icon">📚</div>Books</div>
+    <div onclick="filterCategory('Offers')"><div class="cat-icon">🛒</div>Grocery</div>
+  </div>
+</div>
+
+<!-- 5 Featured Products -->
+<div class="section">
+  <div class="sec-head"><b>Featured Products</b><small onclick="alert('Showing all featured items')">View All →</small></div>
+  <div class="products">
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>iPhone 15 Smartphone</h4><div class="prod-footer"><span>₹59,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Noise Smartwatch Pro 5</h4><div class="prod-footer"><span>₹4,499</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>AirPods Pro (2nd Gen)</h4><div class="prod-footer"><span>₹18,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Running Shoes Men</h4><div class="prod-footer"><span>₹2,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Backpack Travel Bag</h4><div class="prod-footer"><span>₹1,499</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+  </div>
+</div>
+
+<!-- 6 Promotional Banners -->
+<div class="section banners" style="background:transparent;padding:0">
+  <div class="banner b1"><div><b>Up to 50% Off</b><p>On Fashion Collection</p><button class="btn-black" onclick="alert('Fashion collection offers!')">Shop Fashion</button></div><div>👕👖</div></div>
+  <div class="banner b2"><div><b>Home & Kitchen Essentials</b><p>Up to 40% Off</p><button class="btn-black" onclick="alert('Home essentials offers!')">Shop Now</button></div><div>🍳🫖</div></div>
+</div>
+
+<!-- 7 Best Selling Products -->
+<div class="section">
+  <div class="sec-head"><b>Best Selling Products</b><small onclick="alert('Showing all best sellers')">View All →</small></div>
+  <div class="products">
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Wireless Headphones</h4><div class="prod-footer"><span>₹2,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Men's T-Shirt</h4><div class="prod-footer"><span>₹799</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Coffee Maker</h4><div class="prod-footer"><span>₹3,499</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Women's Handbag</h4><div class="prod-footer"><span>₹1,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+    <div class="prod"><img src="https://via.placeholder.com/150"><h4>Smart LED TV</h4><div class="prod-footer"><span>₹24,999</span><button class="add-cart-btn" onclick="addToCart()">Add</button></div></div>
+  </div>
+</div>
+
+<!-- 8 Features Section -->
+<div class="section features">
+  <div>🚚 <b>Free Shipping</b>On orders above ₹499</div>
+  <div>🔒 <b>Secure Payment</b>100% secure checkout</div>
+  <div>↩️ <b>Easy Returns</b>7-day return policy</div>
+  <div>🎧 <b>24/7 Support</b>Dedicated support</div>
+</div>
+
+<!-- 9 Newsletter Section -->
+<div class="section newsletter">
+  <div>📧 <b>Get the Latest Updates</b> Subscribe for offers</div>
+  <div><input type="email" placeholder="Enter your email address"><button class="sub-btn" onclick="alert('Thank you for subscribing!')">Subscribe</button></div>
+</div>
+
+<!-- 10 Footer -->
+<footer>
+  <div class="footer-grid">
+    <div><b>ShopKart</b>Your one-stop shop for everything you need.</div>
+    <div><b>Shop</b>All Products<br>New Arrivals<br>Best Sellers<br>Offers</div>
+    <div><b>Customer Service</b>Contact Us<br>Track Order<br>Returns<br>FAQs</div>
+    <div><b>Company</b>About Us<br>Careers<br>Privacy Policy<br>Terms</div>
+    <div><b>Contact Info</b>📞 Phone: +92 328 3285901<br>✉️ Email: support@shopkart.com<br>📍 Location: Pakistan</div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 ShopKart. All Rights Reserved.</span>
+    <span>Designed by Owner: <b>HR Graphics</b> (Muhammad Ramzan)</span>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923283285901" target="_blank" id="whatsapp-btn">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+</a>
+
+<!-- JavaScript for Interactivity -->
+<script>
+  let cartCount = 0;
+
+  function addToCart() {
+    cartCount++;
+    document.getElementById('cartCount').innerText = `Cart (${cartCount})`;
+    alert('Product added to cart successfully!');
+  }
+
+  function filterCategory(categoryName) {
+    alert(`Filtering by category: ${categoryName}`);
+  }
+
+  function searchProducts() {
+    let query = document.getElementById('searchInput').value;
+    if(query.trim() !== "") {
+      alert(`Searching for: "${query}"`);
+    } else {
+      alert('Please enter a search term.');
+    }
+  }
+</script>
+
+</body>
+</html>

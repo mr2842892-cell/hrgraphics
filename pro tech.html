@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech News - Latest Technology Trends</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f0f4ff;color:#102040}
+a{text-decoration:none;color:inherit}
+img{width:100%;display:block;object-fit:cover}
+
+/* NAVBAR */
+nav{
+  background:#0b2da3;
+  color:#fff;
+  padding:14px 6%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 10px rgba(0,0,0,0.15);
+}
+.logo{font-size:22px;font-weight:800;display:flex;align-items:center;gap:8px}
+.menu{display:flex;gap:20px;font-size:14px;opacity:0.9}
+.menu a{cursor:pointer;transition:0.2s}
+.menu a:hover, .menu a.active{color:#ffde59;font-weight:700}
+.hamburger{display:none;font-size:22px;cursor:pointer}
+
+/* HERO */
+.hero{
+  margin:0 4%;
+  border-radius:18px;
+  background: linear-gradient(90deg, #0a194e 30%, #0a194e99 60%, transparent), url('https://images.unsplash.com/photo-1485827404703-89b55fcc595e') center/cover;
+  padding:50px 5%;
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  min-height:280px;
+}
+.hero-content{max-width:400px}
+.hero h1{font-size:42px;line-height:1.1;font-weight:800}
+.hero h1 span{color:#ffeb3b}
+.hero p{font-size:13px;margin:12px 0 18px;opacity:0.9;line-height:1.5}
+.btn-primary{
+  background:#ff2a5a;
+  color:#fff;
+  border:none;
+  padding:10px 18px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:600;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 4px 12px rgba(255,42,90,0.3);
+  transition:0.2s;
+}
+.btn-primary:hover{opacity:0.9;transform:translateY(-2px)}
+
+/* SECTION */
+.container{padding:25px 4%}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.section-head h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.section-head a{font-size:12px;color:#0b2da3;font-weight:600;cursor:pointer}
+.icon-box{width:28px;height:28px;background:#6c4bff;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:14px}
+
+/* FEATURED */
+.featured-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:#fff;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 15px rgba(0,0,0,0.06);
+  transition:0.3s;
+  cursor:pointer;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.1)}
+.card-img{height:160px;position:relative}
+.tag{
+  position:absolute;
+  bottom:-10px;left:12px;
+  font-size:10px;
+  padding:4px 10px;
+  border-radius:12px;
+  color:#fff;
+  font-weight:700;
+  box-shadow:0 2px 6px rgba(0,0,0,0.2);
+}
+.tag.ai{background:#6c4bff}
+.tag.gadgets{background:#00c853}
+.tag.software{background:#ff6d00}
+.tag.vr{background:#e91e63}
+.tag.cars{background:#00bcd4}
+.tag.space{background:#9c27b0}
+
+.card-body{padding:18px 14px}
+.card-body h3{font-size:14px;font-weight:700;line-height:1.3;margin-bottom:5px}
+.card-body p{font-size:11.5px;color:#6a7a9a;line-height:1.4}
+.read{margin-top:10px;font-size:11px;font-weight:700;color:#0b2da3}
+
+/* LATEST ARTICLES */
+.articles-box{
+  background:#fff;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 4px 15px rgba(0,0,0,0.05);
+  margin-top:10px;
+}
+.article{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  padding:12px;
+  border-radius:10px;
+  transition:0.2s;
+  border-bottom:1px solid #f0f2f8;
+  cursor:pointer;
+}
+.article:last-child{border:none}
+.article:hover{background:#f6f8ff}
+.article img{width:60px;height:50px;border-radius:8px}
+.article h4{font-size:13.5px;font-weight:700}
+.article p{font-size:11px;color:#6a7a9a}
+.meta{font-size:10px;color:#8a9ab8;margin-top:2px;display:flex;align-items:center;gap:4px}
+.arrow-btn{
+  margin-left:auto;
+  width:28px;height:28px;
+  background:#f0f3ff;
+  border-radius:50%;
+  display:grid;place-items:center;
+  color:#0b2da3;
+}
+
+/* BANNER */
+.banner{
+  margin-top:18px;
+  background: linear-gradient(90deg, #3a2bdb, #6a4bff);
+  color:#fff;
+  border-radius:14px;
+  padding:16px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 4px 15px rgba(106,75,255,0.2);
+}
+.banner b{font-size:14px;line-height:1.2;display:block}
+.banner p{font-size:11px;opacity:0.9}
+
+/* PROFESSIONAL FOOTER */
+footer{
+  margin-top:35px;
+  background:linear-gradient(135deg, #0a194e 0%, #102040 100%);
+  color:#cbd5e1;
+  padding:40px 6% 20px;
+  border-top:4px solid #ff2a5a;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:30px;
+  padding-bottom:30px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.footer-col h3{color:#fff;font-size:16px;margin-bottom:12px;font-weight:700}
+.footer-col p{font-size:12.5px;line-height:1.6;color:#94a3b8}
+.footer-col ul{list-style:none}
+.footer-col ul li{margin-bottom:8px;font-size:13px}
+.footer-col ul li a{color:#94a3b8;transition:0.2s}
+.footer-col ul li a:hover{color:#ffde59}
+.designer-credit{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-top:20px;
+  font-size:12px;
+  color:#94a3b8;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.designer-credit b{color:#ffeb3b}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.6);
+  display:none;
+  place-items:center;
+  z-index:200;
+  padding:15px;
+}
+.modal.active{display:grid}
+.modal-box{
+  background:#fff;
+  max-width:600px;
+  width:100%;
+  border-radius:16px;
+  overflow:hidden;
+  max-height:90vh;
+  overflow-y:auto;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  animation:fadeIn 0.3s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+.modal-box img{height:220px}
+.modal-content{padding:20px}
+.modal-content h2{margin-bottom:8px;font-size:20px;color:#0b1442}
+.modal-content p{font-size:13.5px;color:#444;line-height:1.6}
+.close{float:right;font-size:22px;cursor:pointer;color:#888;transition:0.2s}
+.close:hover{color:#000}
+
+/* RESPONSIVE */
+@media(max-width:800px){
+  .featured-grid{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;background:#0b2da3;flex-direction:column;padding:15px;box-shadow:0 10px 15px rgba(0,0,0,0.2)}
+  .menu.show{display:flex}
+  .hamburger{display:block}
+  .hero h1{font-size:32px}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">⚡ Tech News</div>
+  <div class="menu" id="menu">
+    <a class="active" onclick="filterNews('all'); closeMenu();">Home</a>
+    <a onclick="filterNews('AI'); closeMenu();">AI</a>
+    <a onclick="filterNews('Gadgets'); closeMenu();">Gadgets</a>
+    <a onclick="filterNews('Software'); closeMenu();">Software</a>
+    <a onclick="filterNews('VR'); closeMenu();">VR & Space</a>
+  </div>
+  <div class="hamburger" onclick="document.getElementById('menu').classList.toggle('show')">☰</div>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Latest<br><span>Tech News</span></h1>
+    <p>Stay updated with the newest technology trends, gadgets and innovations.</p>
+    <button class="btn-primary" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">Explore News →</button>
+  </div>
+</section>
+
+<div class="container" id="featured">
+  <div class="section-head">
+    <h2><div class="icon-box">◍</div> Featured News</h2>
+    <a onclick="filterNews('all')">View All →</a>
+  </div>
+
+  <div class="featured-grid" id="featuredGrid">
+    <!-- JS injected -->
+  </div>
+
+  <div class="section-head" style="margin-top:28px">
+    <h2><div class="icon-box" style="background:#ff2a5a">☰</div> Latest Articles</h2>
+  </div>
+
+  <div class="articles-box" id="articlesBox">
+    <!-- JS injected -->
+  </div>
+
+  <div class="banner">
+    <div style="display:flex;gap:12px;align-items:center">
+      <div style="width:36px;height:36px;background:#fff;border-radius:50%;display:grid;place-items:center;color:#3a2bdb;font-weight:bold">💡</div>
+      <div><b>Innovation</b><b>Builds a Better</b><p>Tomorrow</p></div>
+    </div>
+    <div>🚀</div>
+  </div>
+</div>
+
+<!-- PROFESSIONAL FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h3>Tech News Portal</h3>
+      <p>Your ultimate destination for cutting-edge technology updates, gadget reviews, software breakthroughs, and futuristic science insights.</p>
+    </div>
+    <div class="footer-col">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a onclick="filterNews('all'); window.scrollTo({top:0, behavior:'smooth'})">Home</a></li>
+        <li><a onclick="filterNews('AI'); window.scrollTo({top:400, behavior:'smooth'})">AI Trends</a></li>
+        <li><a onclick="filterNews('Gadgets'); window.scrollTo({top:400, behavior:'smooth'})">Gadgets</a></li>
+        <li><a onclick="filterNews('Software'); window.scrollTo({top:400, behavior:'smooth'})">Software</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Connect & Support</h3>
+      <ul>
+        <li>Email: support@technews.com</li>
+        <li>Phone: +92 300 1234567</li>
+        <li>Location: Karachi, Pakistan</li>
+      </ul>
+    </div>
+  </div>
+  <div class="designer-credit">
+    <div>&copy; 2026 Tech News. All rights reserved.</div>
+    <div>Designed with professionalism by <b>HR graphics Muhammad Ramzan</b> 🚀</div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal" onclick="if(event.target==this)closeModal()">
+  <div class="modal-box">
+    <img id="mImg" src="">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">×</span>
+      <h2 id="mTitle"></h2>
+      <p id="mDate" style="color:#888;font-size:12px;margin-bottom:10px;font-weight:600"></p>
+      <p id="mDesc"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+const newsData = [
+  {id:1, category:"AI", title:"The Rise of AI in 2026", desc:"How artificial intelligence is changing the future. AI is revolutionizing healthcare, finance, and education with faster and smarter decisions, enabling hyper-personalized experiences and automation across global industries.", img:"https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600", date:"Oct 16, 2026", type:"featured"},
+  {id:2, category:"Gadgets", title:"iPhone 17 Pro Unveiled", desc:"New features, better performance, bigger possibilities. Apple introduces advanced titanium design, periscope zoom lenses, and the lightning-fast A19 Pro chip with revolutionary battery efficiency.", img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600", date:"Oct 15, 2026", type:"featured"},
+  {id:3, category:"Software", title:"Windows 12 Coming Soon", desc:"What to expect from the next big update. New integrated neural AI assistant, lightning-fast boot times, redesigned modern fluid UI, and enhanced cross-device synchronization.", img:"https://images.unsplash.com/photo-1588872657576-7efd1f1555ed?w=600", date:"Oct 14, 2026", type:"featured"},
+  {id:4, category:"VR", title:"The Future of Virtual Reality", desc:"How immersive spatial computing and VR headsets are transforming modern gaming, remote education, and enterprise collaborative workspaces.", img:"https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=600", date:"Oct 15, 2026", type:"article"},
+  {id:5, category:"Cars", title:"Electric Cars Go Mainstream", desc:"More automobile brands adopt solid-state batteries, offering extended driving range, rapid 10-minute charging, and a cleaner sustainable planet.", img:"https://images.unsplash.com/photo-1593941707882-a56bbc8df44c?w=600", date:"Oct 14, 2026", type:"article"},
+  {id:6, category:"Space", title:"Space Tech Breakthrough", desc:"Next-generation reusable rocket propulsion systems bring humanity one step closer to sustainable lunar bases and manned Martian missions.", img:"https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600", date:"Oct 13, 2026", type:"article"},
+];
+
+function render(filter="all"){
+  const featuredGrid = document.getElementById('featuredGrid');
+  const articlesBox = document.getElementById('articlesBox');
+  featuredGrid.innerHTML = "";
+  articlesBox.innerHTML = "";
+
+  let countFeatured = 0;
+  let countArticle = 0;
+
+  newsData.forEach(item=>{
+    if(filter!=="all" && item.category!==filter && !(filter==="VR" && (item.category==="VR" || item.category==="Space"))) return;
+
+    if(item.type==="featured" || filter!=="all"){
+      if(item.type==="featured" || countFeatured < 3) {
+        featuredGrid.innerHTML += `
+          <div class="card" onclick="openModal(${item.id})">
+            <div class="card-img">
+              <img src="${item.img}" alt="${item.title}">
+              <span class="tag ${item.category.toLowerCase()}">${item.category}</span>
+            </div>
+            <div class="card-body">
+              <h3>${item.title}</h3>
+              <p>${item.desc.substring(0,70)}...</p>
+              <div class="read">Read More →</div>
+            </div>
+          </div>`;
+        countFeatured++;
+        return;
+      }
+    }
+
+    if(item.type==="article"){
+      articlesBox.innerHTML += `
+        <div class="article" onclick="openModal(${item.id})">
+          <img src="${item.img}" alt="${item.title}">
+          <div style="flex:1">
+            <h4>${item.title}</h4>
+            <p>${item.desc.substring(0,85)}...</p>
+            <div class="meta">📅 ${item.date} • 📂 ${item.category}</div>
+          </div>
+          <div class="arrow-btn">→</div>
+        </div>`;
+      countArticle++;
+    }
+  });
+
+  if(featuredGrid.innerHTML === "") {
+    featuredGrid.innerHTML = `<p style="grid-column:span 3;text-align:center;padding:20px;color:#6a7a9a">No featured news found for this category.</p>`;
+  }
+  if(articlesBox.innerHTML === "") {
+    articlesBox.innerHTML = `<p style="text-align:center;padding:20px;color:#6a7a9a">No articles found for this category.</p>`;
+  }
+}
+
+function filterNews(cat){ 
+  render(cat); 
+  window.scrollTo({top:400, behavior:'smooth'}); 
+}
+
+function closeMenu(){
+  document.getElementById('menu').classList.remove('show');
+}
+
+function openModal(id){
+  const item = newsData.find(n=>n.id===id);
+  if(!item) return;
+  document.getElementById('mImg').src = item.img;
+  document.getElementById('mTitle').innerText = item.title;
+  document.getElementById('mDate').innerText = item.date + " • " + item.category;
+  document.getElementById('mDesc').innerText = item.desc + " Full coverage analysis: Industry experts predict exponential growth in this sector throughout 2026 and beyond. Stay tuned for further updates, technical breakdowns, and community discussions.";
+  document.getElementById('modal').classList.add('active');
+}
+
+function closeModal(){ 
+  document.getElementById('modal').classList.remove('active'); 
+}
+
+// Initial render
+render();
+</script>
+</body>
+</html>

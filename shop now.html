@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNow - Online Store</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  * { font-family: 'Inter', sans-serif; }
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body class="bg-[#eef2ff] text-slate-800 antialiased min-h-screen flex flex-col justify-between">
+
+<!-- Header -->
+<header class="bg-[#0a194e] text-white px-4 md:px-12 py-3 sticky top-0 z-50 shadow-md">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+    <div class="logo font-black text-xl md:text-2xl flex items-center gap-2 cursor-pointer" onclick="resetFilter()">
+      🛒 ShopNow
+    </div>
+    <div class="search flex-1 max-w-md bg-white rounded-lg overflow-hidden flex items-center shadow-inner">
+      <input type="text" id="searchInput" placeholder="Search products (e.g. Laptop, Watch)..." class="flex-1 px-3 py-2 text-sm text-slate-800 outline-none bg-transparent">
+      <button onclick="filterProducts()" class="px-4 bg-white text-slate-600 hover:text-blue-600 transition-colors">🔍</button>
+    </div>
+    <div class="relative cursor-pointer flex items-center gap-1 font-medium bg-slate-800/60 px-3 py-1.5 rounded-full hover:bg-slate-800 transition" onclick="toggleCartDrawer()">
+      🛒 <span class="hidden sm:inline text-sm">Cart</span>
+      <sup id="cartBadge" class="bg-red-500 text-white px-2 py-0.5 rounded-full text-xs font-bold">0</sup>
+    </div>
+  </div>
+  <nav class="max-w-7xl mx-auto flex gap-6 justify-center mt-2 text-xs md:text-sm opacity-90 font-medium">
+    <span class="cursor-pointer hover:text-yellow-300 transition" onclick="filterCategory('All')">Home</span>
+    <span class="cursor-pointer hover:text-yellow-300 transition" onclick="filterCategory('Electronics')">Electronics</span>
+    <span class="cursor-pointer hover:text-yellow-300 transition" onclick="filterCategory('Fashion')">Fashion</span>
+    <span class="cursor-pointer hover:text-yellow-300 transition" onclick="filterCategory('Accessories')">Accessories</span>
+  </nav>
+</header>
+
+<!-- Main Container -->
+<main class="max-w-7xl mx-auto w-full p-4 md:p-6 grid grid-cols-1 lg:grid-cols-3 gap-6 flex-1">
+  
+  <!-- Left Side: Hero & Products -->
+  <div class="lg:col-span-2 space-y-6">
+    <!-- Hero Banner -->
+    <div class="hero bg-gradient-to-r from-[#0a194e] to-[#3b5bdb] text-white rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between shadow-lg relative overflow-hidden">
+      <div class="space-y-3 z-10">
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight">Upgrade<br><span class="text-yellow-300">Your Style</span></h1>
+        <p class="text-sm opacity-90">Discover top quality gadgets, apparel, and accessories for a better lifestyle.</p>
+        <button onclick="filterCategory('All')" class="bg-yellow-300 text-slate-900 border-0 px-6 py-2.5 rounded-full font-bold cursor-pointer shadow-md hover:bg-yellow-400 transition transform hover:-translate-y-0.5">Shop Now</button>
+      </div>
+      <img src="https://images.unsplash.com/photo-1498049794561-7780e7231666?w=400" alt="gadgets" class="w-full md:w-5/12 rounded-xl mt-4 md:mt-0 object-cover shadow-md">
+    </div>
+
+    <!-- Featured Products Section -->
+    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100">
+      <div class="flex items-center justify-between mb-4">
+        <h2 id="sectionTitle" class="font-extrabold text-lg text-slate-900">Featured Products</h2>
+        <span id="productCount" class="text-xs text-slate-500 font-medium">Showing all items</span>
+      </div>
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Dynamically Rendered Products -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Side: Interactive Cart -->
+  <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-100 flex flex-col justify-between h-fit lg:sticky lg:top-24">
+    <div>
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-extrabold text-lg flex items-center gap-2"><span>🛒 Your Cart</span></h3>
+        <button onclick="clearCart()" class="text-xs text-red-500 hover:text-red-700 font-semibold cursor-pointer">Clear All</button>
+      </div>
+      
+      <!-- Cart Items Container -->
+      <div id="cartItemsContainer" class="divide-y divide-slate-100 max-h-80 overflow-y-auto my-3 pr-1">
+        <!-- Cart Items injected via JS -->
+      </div>
+    </div>
+
+    <div class="border-t border-slate-100 pt-3 mt-2">
+      <div class="flex justify-between items-center text-lg font-black text-slate-900 my-2">
+        <span>Total</span>
+        <span id="cartTotalPrice" class="text-blue-600">$0.00</span>
+      </div>
+      <button onclick="handleCheckout()" class="checkout bg-blue-600 hover:bg-blue-700 text-white border-0 w-full py-3 rounded-xl font-bold cursor-pointer shadow-md transition transform active:scale-95">Proceed to Checkout</button>
+    </div>
+  </div>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#0a194e] text-slate-300 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 px-6 md:px-12 py-10 text-sm mt-12 border-t border-slate-800">
+  <div class="space-y-3">
+    <b class="text-white text-base block font-bold">🛒 ShopNow</b>
+    <p class="text-xs leading-relaxed text-slate-400">Your one-stop shop for quality products at best prices. Fast delivery & secure payment guaranteed.</p>
+  </div>
+  <div>
+    <b class="text-white text-base block font-bold mb-3">Shop</b>
+    <ul class="space-y-2 text-xs text-slate-400">
+      <li class="cursor-pointer hover:text-white" onclick="filterCategory('All')">All Products</li>
+      <li class="cursor-pointer hover:text-white" onclick="filterCategory('Electronics')">Electronics</li>
+      <li class="cursor-pointer hover:text-white" onclick="filterCategory('Fashion')">Fashion</li>
+      <li class="cursor-pointer hover:text-white" onclick="filterCategory('Accessories')">Accessories</li>
+    </ul>
+  </div>
+  <div>
+    <b class="text-white text-base block font-bold mb-3">Support</b>
+    <ul class="space-y-2 text-xs text-slate-400">
+      <li class="cursor-pointer hover:text-white" onclick="showMsg('Contact support at support@shopnow.com')">Contact Us</li>
+      <li class="cursor-pointer hover:text-white" onclick="showMsg('Standard 3-5 business days shipping policy.')">Shipping Policy</li>
+      <li class="cursor-pointer hover:text-white" onclick="showMsg('Hassle-free 30-day returns policy.')">Returns</li>
+      <li class="cursor-pointer hover:text-white" onclick="showMsg('Check our FAQ section for quick help.')">FAQs</li>
+    </ul>
+  </div>
+  <div>
+    <b class="text-white text-base block font-bold mb-3">Contact</b>
+    <p class="text-xs leading-relaxed text-slate-400">support@shopnow.com<br>+92 300 1234567<br>Karachi, Pakistan</p>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/3283285901?text=Hello%20ShopNow%20Support" target="_blank" id="wa" class="fixed bottom-6 right-6 w-14 h-14 bg-emerald-500 rounded-full flex items-center justify-center z-50 shadow-xl hover:scale-110 transition duration-300">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="w-8 h-8">
+</a>
+
+<!-- Message Modal / Alert Box Alternative -->
+<div id="msgModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl text-center space-y-4">
+    <div id="modalIcon" class="text-4xl">🎉</div>
+    <h3 id="modalTitle" class="font-bold text-lg text-slate-900">Notification</h3>
+    <p id="modalText" class="text-sm text-slate-600">Action completed successfully.</p>
+    <button onclick="closeModal()" class="w-full bg-blue-600 text-white py-2.5 rounded-xl font-bold hover:bg-blue-700 transition">OK</button>
+  </div>
+</div>
+
+<script>
+  // Product Database
+  const products = [
+    { id: 1, name: "Laptop", category: "Electronics", price: 799.00, rating: "★★★★★ (24)", image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" },
+    { id: 2, name: "Headphones", category: "Electronics", price: 99.00, rating: "★★★★★ (18)", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" },
+    { id: 3, name: "Smartwatch", category: "Electronics", price: 199.00, rating: "★★★★★ (32)", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300" },
+    { id: 4, name: "Sneakers", category: "Fashion", price: 149.00, rating: "★★★★★ (27)", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300" },
+    { id: 5, name: "Backpack", category: "Accessories", price: 69.00, rating: "★★★★☆ (15)", image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300" },
+    { id: 6, name: "Sunglasses", category: "Accessories", price: 49.00, rating: "★★★★★ (40)", image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300" }
+  ];
+
+  // Cart State (Initialized with 3 default items as in original design)
+  let cart = [
+    { id: 1, name: "Laptop", price: 799.00, qty: 1, image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300" },
+    { id: 2, name: "Headphones", price: 99.00, qty: 1, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300" },
+    { id: 3, name: "Smartwatch", price: 199.00, qty: 1, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300" }
+  ];
+
+  let currentCategory = 'All';
+
+  // Initialization on load
+  window.onload = function() {
+    renderProducts(products);
+    renderCart();
+
+    // Live search listener
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      const query = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query));
+      renderProducts(filtered, query ? `Search results for "${e.target.value}"` : 'Featured Products');
+    });
+  }
+
+  // Render Product Catalog
+  function filterProducts() {
+    const input = document.getElementById('searchInput');
+    input.dispatchEvent(new Event('input'));
+  }
+
+  function toggleCartDrawer() {
+    document.getElementById('cartItemsContainer').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function renderProducts(itemsToRender, title = 'Featured Products') {
+    document.getElementById('sectionTitle').innerText = title;
+    document.getElementById('productCount').innerText = `Showing ${itemsToRender.length} items`;
+    const grid = document.getElementById('productGrid');
+    
+    if (itemsToRender.length === 0) {
+      grid.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-400 text-sm">No products found matching your search.</div>`;
+      return;
+    }
+
+    grid.innerHTML = itemsToRender.map(p => `
+      <div class="p-card border border-slate-100 rounded-xl p-3 text-center bg-white hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <img src="${p.image}" alt="${p.name}" class="w-full h-32 object-contain bg-slate-50 rounded-lg p-2 mb-2" onerror="this.src='https://placehold.co/150x150/eef2ff/0a194e?text=Product'">
+          <h4 class="font-bold text-sm text-slate-800 mb-1">${p.name}</h4>
+          <small class="text-amber-500 text-xs font-semibold">${p.rating}</small>
+        </div>
+        <div class="mt-3">
+          <span class="price font-extrabold text-sm text-slate-900 block mb-2">$${p.price.toFixed(2)}</span>
+          <button onclick="addToCart(${p.id})" class="add-btn bg-blue-600 hover:bg-blue-700 text-white border-0 w-full py-2 rounded-lg cursor-pointer text-xs font-bold transition shadow-sm">Add to Cart</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Filter by Category
+  function filterCategory(cat) {
+    currentCategory = cat;
+    document.getElementById('searchInput').value = '';
+    if (cat === 'All') {
+      renderProducts(products, 'Featured Products');
+    } else {
+      const filtered = products.filter(p => p.category === cat);
+      renderProducts(filtered, `${cat} Collection`);
+    }
+  }
+
+  function resetFilter() {
+    filterCategory('All');
+  }
+
+  // Cart Functions
+  function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existing = cart.find(item => item.id === productId);
+    
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id: product.id, name: product.name, price: product.price, qty: 1, image: product.image });
+    }
+    
+    renderCart();
+    showMsg(`Added ${product.name} to your cart!`, '🛒');
+  }
+
+  function updateQty(productId, change) {
+    const item = cart.find(i => i.id === productId);
+    if (item) {
+      item.qty += change;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+    }
+    renderCart();
+  }
+
+  function removeItem(productId) {
+    cart = cart.filter(i => i.id !== productId);
+    renderCart();
+  }
+
+  function clearCart() {
+    if (cart.length === 0) return;
+    cart = [];
+    renderCart();
+    showMsg('Your cart has been cleared.', '🗑️');
+  }
+
+  // Render Cart UI & Header Badge
+  function renderCart() {
+    const container = document.getElementById('cartItemsContainer');
+    const badge = document.getElementById('cartBadge');
+    
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    
+    badge.innerText = totalQty;
+    document.getElementById('cartTotalPrice').innerText = `$${totalPrice.toFixed(2)}`;
+
+    if (cart.length === 0) {
+      container.innerHTML = `<div class="text-center py-6 text-slate-400 text-xs">Your cart is currently empty.</div>`;
+      return;
+    }
+
+    container.innerHTML = cart.map(item => `
+      <div class="cart-item flex gap-3 items-center py-2.5 text-xs">
+        <img src="${item.image}" alt="${item.name}" class="w-12 h-10 object-contain bg-slate-50 rounded-md p-1 border border-slate-100" onerror="this.src='https://placehold.co/100x100/eef2ff/0a194e?text=Item'">
+        <div class="flex-1">
+          <b class="text-slate-900 text-xs font-bold block">${item.name}</b>
+          <span class="text-blue-600 font-semibold">$${(item.price * item.qty).toFixed(2)}</span>
+          <div class="qty flex items-center gap-2 mt-1">
+            <button onclick="updateQty(${item.id}, -1)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold w-5 h-5 rounded flex items-center justify-center transition">-</button>
+            <span class="font-bold text-slate-700">${item.qty}</span>
+            <button onclick="updateQty(${item.id}, 1)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold w-5 h-5 rounded flex items-center justify-center transition">+</button>
+            <button onclick="removeItem(${item.id})" class="ml-auto text-red-500 hover:text-red-700 cursor-pointer" title="Remove">🗑️</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // Checkout Handler
+  function handleCheckout() {
+    if (cart.length === 0) {
+      showMsg('Your cart is empty! Add items before checkout.', '⚠️');
+      return;
+    }
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    showMsg(`Order placed successfully! Total: $${totalPrice.toFixed(2)}. Thank you for shopping with ShopNow!`, '🎉');
+    cart = [];
+    renderCart();
+  }
+
+  // Custom Message Box Modal (Replacing alert())
+  function showMsg(text, icon = '🎉') {
+    document.getElementById('modalText').innerText = text;
+    document.getElementById('modalIcon').innerText = icon;
+    document.getElementById('msgModal').classList.remove('hidden');
+    document.getElementById('msgModal').classList.add('flex');
+  }
+
+  function closeModal() {
+    document.getElementById('msgModal').classList.add('hidden');
+    document.getElementById('msgModal').classList.remove('flex');
+  }
+</script>
+
+</body>
+</html>

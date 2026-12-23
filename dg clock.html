@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Clock - Simple Clean Modern</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+  
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+  
+  body{
+    min-height:100vh;
+    background:#020e1f;
+    background: radial-gradient(circle at 10% 20%, #0a3a4a 0%, #020e1f 50%, #010a18 100%);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    color:#fff;
+    overflow-x:hidden;
+  }
+
+  /* Header */
+  .header{text-align:center;margin-bottom:30px}
+  .tags{
+    display:inline-flex;
+    gap:12px;
+    border:1px solid #0ff5;
+    border-radius:20px;
+    padding:6px 18px;
+    font-size:12px;
+    font-weight:600;
+    color:#8af2f2;
+    margin-bottom:15px;
+  }
+  .title{font-size: clamp(36px, 7vw, 62px); font-weight:800; letter-spacing:-1px}
+  .title span{color:#00e5cc}
+  .subtitle{color:#9ab; letter-spacing:2px; font-size:14px; margin-top:5px; font-weight:600}
+
+  /* Clock Card */
+  .clock-wrapper{
+    width:100%;
+    max-width:550px;
+    padding:2px;
+    border-radius:22px;
+    background: linear-gradient(180deg, rgba(0,229,204,0.4), rgba(0,229,204,0.05));
+  }
+  .clock-card{
+    background: rgba(3, 18, 35, 0.95);
+    border-radius:20px;
+    padding:28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+
+  .top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:25px;
+  }
+  .logo-area{display:flex; align-items:center; gap:10px}
+  .logo{
+    width:44px; height:44px;
+    background:#00e5cc;
+    border-radius:10px;
+    display:grid; place-items:center;
+    color:#02131f; font-weight:800;
+  }
+  .logo-text b{display:block; font-size:14px; font-weight:600}
+  .logo-text span{font-size:11px; color:#8ab}
+
+  /* Toggle */
+  .toggle{
+    display:flex;
+    background:#0a1e2e;
+    border:1px solid #11334a;
+    border-radius:20px;
+    padding:3px;
+  }
+  .toggle button{
+    border:none;
+    padding:6px 14px;
+    border-radius:16px;
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    background:transparent;
+    color:#6a8a9a;
+    transition:0.3s;
+  }
+  .toggle button.active{
+    background:#00e5cc;
+    color:#02131f;
+    box-shadow:0 0 15px rgba(0,229,204,0.4);
+  }
+
+  /* Time Display */
+  .time-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .time{
+    font-size: clamp(42px, 10vw, 58px);
+    font-weight:800;
+    letter-spacing:-2px;
+    line-height:1;
+  }
+  .time small{
+    font-size:16px;
+    font-weight:600;
+    color:#9ab;
+    margin-left:4px;
+    letter-spacing:0;
+  }
+  .date-info{
+    text-align:right;
+    font-size:12px;
+    color:#8ab;
+    line-height:1.4;
+  }
+
+  .bottom-row{
+    display:flex;
+    justify-content:space-between;
+    margin-top:25px;
+    font-size:11px;
+    color:#5a7a8a;
+  }
+
+  /* Features */
+  .features{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap:22px 30px;
+    max-width:700px;
+    margin-top:40px;
+    width:100%;
+  }
+  .feat{display:flex; gap:12px; align-items:flex-start}
+  .feat .icon{
+    min-width:38px; height:38px;
+    border-radius:50%;
+    border:1px solid #00e5cc55;
+    display:grid; place-items:center;
+    color:#00e5cc;
+    font-size:16px;
+  }
+  .feat b{font-size:13px; display:block; margin-bottom:2px}
+  .feat p{font-size:11.5px; color:#7a9ab0; line-height:1.3}
+
+  .footer-line{
+    margin-top:35px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    color:#3a5a6a;
+    font-size:10px;
+    letter-spacing:3px;
+  }
+  .footer-line::before, .footer-line::after{
+    content:'';
+    height:1px;
+    width:60px;
+    background: linear-gradient(90deg, transparent, #00e5cc55);
+  }
+  .footer-line::after{background: linear-gradient(270deg, transparent, #00e5cc55)}
+
+  @media(max-width:480px){
+    .time-row{align-items:flex-start; flex-direction:column}
+    .date-info{text-align:left}
+  }
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="tags"><span>HTML</span>|<span>CSS</span>|<span>JavaScript</span></div>
+    <h1 class="title">Digital <span>Clock</span></h1>
+    <p class="subtitle">Simple &nbsp;•&nbsp; Clean &nbsp;•&nbsp; Modern</p>
+  </div>
+
+  <div class="clock-wrapper">
+    <div class="clock-card">
+      <div class="top-row">
+        <div class="logo-area">
+          <div class="logo">CL</div>
+          <div class="logo-text"><b>Digital Clock</b><span>12/24 hour - Dark mode only</span></div>
+        </div>
+        <div class="toggle">
+          <button id="btn12" class="active">12 hr</button>
+          <button id="btn24">24 hr</button>
+        </div>
+      </div>
+
+      <div class="time-row">
+        <div class="time" id="time">07:20:35<small id="ampm">AM</small></div>
+        <div class="date-info">
+          <div id="fullDate">October 19, 2026</div>
+          <div id="dayName">Monday</div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <span>Auto updates every second</span>
+        <span>Local Time</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="feat"><div class="icon">🕒</div><div><b>Real-time Clock</b><p>Updates every second automatically.</p></div></div>
+    <div class="feat"><div class="icon">🌙</div><div><b>Dark Mode Only</b><p>Clean and minimal UI design.</p></div></div>
+    <div class="feat"><div class="icon">🔘</div><div><b>12/24 Hour Toggle</b><p>Switch between 12 hour and 24 hour format.</p></div></div>
+    <div class="feat"><div class="icon">📅</div><div><b>Live Date & Day</b><p>Shows current date and day of the week.</p></div></div>
+    <div class="feat"><div class="icon">📍</div><div><b>Local Time</b><p>Displays time according to your device.</p></div></div>
+    <div class="feat"><div class="icon">&lt;/&gt;</div><div><b>Built with HTML, CSS & JS</b><p>Simple code, fully responsive.</p></div></div>
+  </div>
+
+  <div class="footer-line">CLEAN CODE • BETTER LEARNING</div>
+
+<script>
+  let is24Hour = false;
+  const timeEl = document.getElementById('time');
+  const ampmEl = document.getElementById('ampm');
+  const dateEl = document.getElementById('fullDate');
+  const dayEl = document.getElementById('dayName');
+  const btn12 = document.getElementById('btn12');
+  const btn24 = document.getElementById('btn24');
+
+  function updateClock(){
+    const now = new Date();
+    
+    // Time
+    let hours = now.getHours();
+    const minutes = now.getMinutes();
+    const seconds = now.getSeconds();
+    let ampm = '';
+
+    if(!is24Hour){
+      ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+    }
+
+    const h = String(hours).padStart(2, '0');
+    const m = String(minutes).padStart(2, '0');
+    const s = String(seconds).padStart(2, '0');
+
+    if(is24Hour){
+      timeEl.innerHTML = `${h}:${m}:${s}<small style="display:none"></small>`;
+    } else {
+      timeEl.innerHTML = `${h}:${m}:${s}<small id="ampm">${ampm}</small>`;
+    }
+
+    // Date
+    const optionsDate = { year: 'numeric', month: 'long', day: 'numeric' };
+    const optionsDay = { weekday: 'long' };
+    dateEl.textContent = now.toLocaleDateString('en-US', optionsDate);
+    dayEl.textContent = now.toLocaleDateString('en-US', optionsDay);
+  }
+
+  btn12.addEventListener('click', () => {
+    is24Hour = false;
+    btn12.classList.add('active');
+    btn24.classList.remove('active');
+    updateClock();
+  });
+
+  btn24.addEventListener('click', () => {
+    is24Hour = true;
+    btn24.classList.add('active');
+    btn12.classList.remove('active');
+    updateClock();
+  });
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+</body>
+</html>

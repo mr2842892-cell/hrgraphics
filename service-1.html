@@ -1,0 +1,286 @@
+<!doctype html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="HR Graphics Services - Web Development, Logo Design, CV Making, business cards, flyer and Panaflex Designing pir jo goth">
+        <meta name="author" content="Muhammad Ramzan - HR Graphics">
+        <title>Our Services - HR Graphics</title>
+        <style>
+            /* --- گلوبل اسٹائل اور بیک گراؤنڈ امیج سیٹ اپ --- */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            }
+
+            body {
+                /* یہاں بیک گراؤنڈ امیج کا نام یا پاتھ تبدیل کر سکتے ہیں */
+                background-image: url('bg/IMG-20261018-WA3599.jpg'); 
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+                color: #ffffff;
+                min-height: 100vh;
+                position: relative;
+                overflow-x: hidden; /* ہورائزنٹل اسکرول سے بچاؤ کے لیے */
+            }
+
+            /* بیک گراؤنڈ پر ہلکا سا ڈارک اوورلے تاکہ ٹیکسٹ اور کارڈز واضح پڑھائی دیں */
+            body::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(10, 15, 30, 0.7);
+                z-index: -1;
+            }
+
+            /* --- نیویگیشن بار (گلاس مورفزم) --- */
+            .navbar {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 6%;
+                background: rgba(15, 23, 42, 0.75);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                position: sticky;
+                top: 0;
+                z-index: 1000;
+            }
+
+            .logo-container {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+
+            .logo-container img {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #38bdf8;
+                box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+            }
+
+            .logo-container span {
+                font-size: 20px;
+                font-weight: 700;
+                color: #ffffff;
+                letter-spacing: 0.5px;
+            }
+
+            .nav-links {
+                list-style: none;
+                display: flex;
+                gap: 25px;
+            }
+
+            .nav-links a {
+                text-decoration: none;
+                color: #cbd5e1;
+                font-size: 15px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+
+            .nav-links a:hover, .nav-links a.active {
+                color: #38bdf8;
+                text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+            }
+
+            /* --- مین سروسز سیکشن --- */
+            .services-container {
+                max-width: 1200px;
+                margin: 50px auto;
+                padding: 0 20px;
+            }
+
+            .main-title {
+                text-align: center;
+                font-size: 38px;
+                font-weight: 800;
+                margin-bottom: 40px;
+                color: #ffffff;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                text-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+                border-bottom: 3px solid #d4af37;
+                display: table;
+                margin-left: auto;
+                margin-right: auto;
+                padding-bottom: 10px;
+            }
+
+            .services-grid {
+                display: grid;
+                /* موبائل اسکرینز پر اوور فلو سے بچنے کے لیے minmax کو بہتر کیا گیا ہے */
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 25px;
+            }
+
+            .service-card {
+                background: rgba(15, 23, 42, 0.65);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(212, 175, 55, 0.3);
+                border-radius: 16px;
+                padding: 30px;
+                transition: all 0.4s ease;
+                box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            }
+
+            .service-card:hover {
+                transform: translateY(-8px);
+                border-color: #d4af37;
+                box-shadow: 0 12px 40px rgba(212, 175, 55, 0.25);
+                background: rgba(15, 23, 42, 0.8);
+            }
+
+            .service-card h3 {
+                font-size: 22px;
+                color: #d4af37;
+                margin-bottom: 12px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+
+            .service-card p {
+                font-size: 15px;
+                color: #e2e8f0;
+                line-height: 1.6;
+            }
+
+            /* Footer Styling */
+            .footer {
+                width: 100%;
+                background: #041430;
+                color: #a0c4ff;
+                text-align: center;
+                padding: 20px;
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                font-size: 13px;
+                box-shadow: 0 -15px 30px rgba(0, 0, 0, 0.3);
+                margin-top: 50px;
+            }
+            .footer p { margin: 4px 0; }
+            .footer span { color: #ffffff; font-weight: 600; }
+
+            /* --- ریسپانسیو ڈیزائن (موبাইল اسکرینز کے لیے مکمل اصلاح) --- */
+            @media (max-width: 768px) {
+                .navbar {
+                    flex-direction: column;
+                    gap: 15px;
+                    padding: 15px;
+                    text-align: center;
+                }
+                
+                .nav-links {
+                    gap: 15px;
+                    flex-wrap: wrap;
+                    justify-content: center;
+                }
+
+                .main-title {
+                    font-size: 26px;
+                    letter-spacing: 1px;
+                }
+
+                .services-container {
+                    margin: 30px auto;
+                    padding: 0 15px;
+                }
+            }
+        </style>
+    <style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+
+    <body>
+        <!-- نیویگیشن بار -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="images/hr1.jpg" alt="HR Graphics Logo">
+                <span>HR Graphics</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="Home.html" target="_self">Home</a></li>
+                <li><a href="service-1.html" target="_self" class="active">Our Services</a></li>
+                <li><a href="Work-1.html" target="_self">Our Work</a></li>
+                
+                <li><a href="learnhtml.html" target="_self">LearnHTML</a></li>
+            </ul>
+        </nav>
+        
+        <!-- سروسز کا سیکشن -->
+        <div class="services-container">
+            <h2 class="main-title">Our Services</h2>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Web Development</h3>
+                    <p>Fast, responsive and modern websites to grow your business online.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Logo Design</h3>
+                    <p>We create modern, memorable and unique logos that define your brand.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>CV Making</h3>
+                    <p>Get a Professional, job-winning CV that gets you hired faster.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Business Card</h3>
+                    <p>Premium quality business cards that make a lasting first impression.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Flyer Design</h3>
+                    <p>Eye-catching flyer designs to promote your business effectively.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Panaflex Design</h3>
+                    <p>Bold & high-visibility Panaflex designs that grab attention from far and bring customers to your shop.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Thumbnail Designs</h3>
+                    <p>We create high-CTR, eye-catching Thumbnails that stop the scroll and force people to click. Your video deserves to be seen - We make sure it gets clicked.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Section -->
+        <div class="footer">
+            <p>&copy; 2026 HR Graphics. All Rights Reserved.</p>
+            <p>Designed with ❤️ by <span>Muhammad Ramzan</span> | Contact: <span>0328-3285901</span></p>
+        </div>
+    </body>
+</html>

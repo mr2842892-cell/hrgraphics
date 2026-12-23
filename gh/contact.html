@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Contact Form</title>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+<h2>Contact Us</h2>
+
+<form action="#" method="post">
+
+    <label for="name">Full Name:</label><br>
+    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+    <br><br>
+
+    <label for="email">Email:</label><br>
+    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+    <br><br>
+
+    <label for="phone">Contact Number:</label><br>
+    <input type="tel" id="phone" name="phone" required>
+    <br><br>
+
+    <label for="service">Select Service:</label><br>
+    <select id="service" name="service" required>
+        <option value="">-- Select a Service --</option>
+        <option value="logo">Logo Design</option>
+        <option value="visiting-card">Visiting Card Design</option>
+        <option value="website">Website Design</option>
+        <option value="social-media">Social Media Post Design</option>
+        <option value="banner">Banner Design</option>
+        <option value="other">Other</option>
+    </select>
+    <br><br>
+
+    <label for="message">Your Message:</label><br>
+    <textarea id="message" name="message" rows="5" cols="35" placeholder="Write your message here..." required></textarea>
+    <br><br>
+
+    <button type="submit">Send</button>
+    <button type="reset">Reset</button>
+
+</form>
+
+</body>
+</html>

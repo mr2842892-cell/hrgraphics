@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic Food Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif}
+body{background:#f5f7f0;color:#222;scroll-behavior:smooth}
+a{color:inherit;text-decoration:none}
+img{object-fit:cover}
+
+/* Header */
+.header{background:#fff;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.05);position:sticky;top:0;z-index:99}
+.logo{font-weight:900;color:#1a5c2a;font-size:16px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.menu{display:flex;gap:18px;font-size:13px;align-items:center}
+.menu a{cursor:pointer;font-weight:600;transition:0.2s}
+.menu a:hover{color:#1a7a32}
+.btn-green{background:#1a7a32;color:#fff;border:0;padding:8px 18px;border-radius:20px;cursor:pointer;font-weight:700;font-size:12.5px;transition:0.2s}
+.btn-green:hover{opacity:0.9;transform:translateY(-1px)}
+.hamburger{display:none;font-size:22px;cursor:pointer}
+
+/* Hero */
+.hero{background:#f9f5eb;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:40px 4%;gap:25px}
+.hero h1{font-size:34px;line-height:1.2;color:#1a2e1a;font-weight:800}
+.hero h1 b{color:#1a7a32}
+.hero p{font-size:13.5px;color:#666;margin:10px 0;line-height:1.5}
+.hero img{width:100%;border-radius:14px;height:320px}
+.features-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:15px;font-size:11px;font-weight:600;color:#333}
+
+.wrap{padding:20px 4%}
+.white-box{background:#fff;border-radius:14px;padding:20px;margin:15px 0;box-shadow:0 4px 15px rgba(0,0,0,0.03)}
+h3{font-size:18px;margin-bottom:8px;font-weight:700;color:#1a2e1a}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}
+.cat{text-align:center;border:1px solid #eee;border-radius:12px;padding:12px;background:#fafbfc;cursor:pointer;transition:0.3s}
+.cat:hover{border-color:#1a7a32;transform:translateY(-3px);background:#fff}
+.cat img{width:100%;height:65px;object-fit:contain;margin-bottom:6px}
+.cat b{font-size:11.5px;display:block;color:#333}
+
+/* Products */
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:15px}
+.p-card{border:1px solid #eee;border-radius:12px;padding:12px;background:#fff;text-align:center;transition:0.3s;position:relative}
+.p-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(0,0,0,0.08)}
+.p-card img{width:100%;height:120px;object-fit:cover;background:#fafafa;border-radius:8px}
+.p-card h4{font-size:13.5px;margin:8px 0;font-weight:700;color:#222}
+.p-card .price{font-weight:800;color:#1a7a32;font-size:14px;display:block;margin-bottom:6px}
+.p-card button{width:100%;background:#1a7a32;color:#fff;border:0;padding:7px;border-radius:20px;font-size:11.5px;font-weight:600;cursor:pointer;transition:0.2s}
+.p-card button:hover{background:#145c26}
+
+/* Green Banner */
+.green-banner{background:#0f3d1e;color:#fff;border-radius:14px;padding:30px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px}
+.green-banner h2{font-size:24px;font-weight:800}
+
+/* Offer Banner */
+.offer-banner{background:#0f3d1e;color:#fff;border-radius:12px;padding:20px 25px;display:flex;justify-content:space-between;align-items:center;margin:20px 0}
+.offer-banner b{font-size:18px;display:block;margin:4px 0}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:12px}
+.rev{border:1px solid #eee;border-radius:12px;padding:15px;font-size:12.5px;background:#fafbfc;line-height:1.5}
+.rev b{color:#1a2e1a;display:block;margin-bottom:4px}
+
+/* Blogs */
+.blogs{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:12px}
+.blog{border-radius:12px;overflow:hidden;background:#fff;border:1px solid #eee;transition:0.3s;cursor:pointer}
+.blog:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,0.06)}
+.blog img{width:100%;height:120px;object-fit:cover}
+.blog div{padding:12px;font-size:12px}
+.blog b{font-size:13.5px;display:block;margin-bottom:4px;color:#1a2e1a}
+
+/* Newsletter */
+.newsletter{background:#e6f0d9;border-radius:12px;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:20px}
+.newsletter input{flex:1;padding:10px 16px;border-radius:20px;border:1px solid #ccc;outline:none;font-size:13px}
+.newsletter input:focus{border-color:#1a7a32}
+
+/* Why Choose Us */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;text-align:center;font-size:12px;margin-top:15px}
+.why-box{background:#fafbfc;padding:18px;border-radius:12px;border:1px solid #eee}
+.why-box b{font-size:13.5px;display:block;margin-top:6px;color:#1a2e1a}
+
+/* Footer */
+footer{background:#0f2e15;color:#a3c0a8;display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:25px;padding:35px 4%;font-size:12.5px;border-top:4px solid #1a7a32}
+footer b{color:#fff;display:block;margin-bottom:8px;font-size:14px}
+footer ul{list-style:none}
+footer ul li{margin-bottom:6px}
+footer ul li a{color:#a3c0a8;transition:0.2s}
+footer ul li a:hover{color:#fff}
+.copyright{text-align:center;background:#0a2110;color:#6a8a6e;padding:12px;font-size:12px}
+
+/* Floating WhatsApp */
+#wa{position:fixed;bottom:25px;right:25px;width:60px;height:60px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:999;box-shadow:0 4px 15px rgba(0,0,0,.3);transition:0.3s}
+#wa:hover{transform:scale(1.1)}
+#wa img{width:34px}
+
+/* CART MODAL / CHECKOUT */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;place-items:center;z-index:1000;padding:15px}
+.modal.active{display:grid}
+.modal-box{background:#fff;max-width:480px;width:100%;border-radius:14px;padding:25px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,0.3);max-height:85vh;overflow-y:auto}
+.modal-box h3{margin-bottom:12px;color:#1a2e1a;display:flex;justify-content:space-between;align-items:center}
+.close-modal{font-size:22px;cursor:pointer;color:#888}
+.close-modal:hover{color:#000}
+.cart-item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:13px}
+.cart-total{font-size:16px;font-weight:800;display:flex;justify-content:space-between;margin:15px 0;color:#1a7a32}
+
+/* Responsive */
+@media(max-width:900px){
+.hero,.green-banner{grid-template-columns:1fr}
+.cats{grid-template-columns:repeat(3,1fr)}
+.products,.why{grid-template-columns:1fr 1fr}
+.reviews,.blogs{grid-template-columns:1fr}
+footer{grid-template-columns:1fr 1fr}
+.menu{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:20px;box-shadow:0 10px 20px rgba(0,0,0,0.1);align-items:flex-start}
+.menu.show{display:flex}
+.hamburger{display:block}
+}
+@media(max-width:600px){
+.cats{grid-template-columns:repeat(2,1fr)}
+.products,.why{grid-template-columns:1fr}
+footer{grid-template-columns:1fr}
+}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo" onclick="window.scrollTo({top:0, behavior:'smooth'})">🌿 Organic Food Store</div>
+<div class="menu" id="navMenu">
+<a onclick="scrollToSec('hero'); toggleMenu()">Home</a>
+<a onclick="scrollToSec('shopSec'); toggleMenu()">Shop</a>
+<a onclick="scrollToSec('catSec'); toggleMenu()">Categories</a>
+<a onclick="scrollToSec('whySec'); toggleMenu()">About</a>
+<a onclick="scrollToSec('blogSec'); toggleMenu()">Blog</a>
+<button class="btn-green" onclick="openCartModal()">My Cart (<span id="cartCount">0</span>)</button>
+</div>
+<div class="hamburger" onclick="document.getElementById('navMenu').classList.toggle('show')">☰</div>
+</div>
+
+<div class="hero" id="hero">
+<div>
+<small style="color:#1a7a32;font-weight:700;letter-spacing:1px">FRESH • NATURAL • ORGANIC</small>
+<h1>Good Food<br>for a <b>Healthier<br>Tomorrow</b></h1>
+<p>Discover your local and organic food products for a healthier you and a greener planet.</p>
+<button class="btn-green" onclick="scrollToSec('shopSec')">Shop Now →</button>
+<div class="features-4">
+<div>🌱 100% Organic</div><div>🚚 Fast & Safe</div><div>✅ No Additives</div><div>💰 Money Back</div>
+</div>
+</div>
+<img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600" alt="organic">
+</div>
+
+<div class="wrap" id="shopSec">
+
+<div class="white-box" id="catSec">
+<h3>Shop by Category</h3>
+<div class="cats">
+<div class="cat" onclick="filterCategory('All')"><img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=100"><b>All Products</b></div>
+<div class="cat" onclick="filterCategory('Fruits')"><img src="https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=100"><b>Fresh Fruits</b></div>
+<div class="cat" onclick="filterCategory('Grains')"><img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?w=100"><b>Grains & Cereals</b></div>
+<div class="cat" onclick="filterCategory('Sweet')"><img src="https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=100"><b>Honey & Sweet</b></div>
+<div class="cat" onclick="filterCategory('Nuts')"><img src="https://images.unsplash.com/photo-1508061253366-f7da15bbf6e7?w=100"><b>Snacks & Nuts</b></div>
+<div class="cat" onclick="filterCategory('Superfoods')"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=100"><b>Superfoods</b></div>
+</div>
+
+<h3 style="margin-top:25px">Our Best Selling Organic Products</h3>
+<div class="products" id="productGrid">
+<!-- Injected by JS -->
+</div>
+</div>
+
+<div class="green-banner">
+<div>
+<h2>Eat Organic<br>Live Better</h2>
+<p style="font-size:13.5px;margin:10px 0;color:#cbdcc5;line-height:1.5">Pure ingredients, Real nutrition. A healthier choice for you and your family.</p>
+<button class="btn-green" style="background:#fff;color:#0f3d1e" onclick="scrollToSec('shopSec')">Explore Our Collection</button>
+</div>
+<img src="https://images.unsplash.com/photo-1512621776952-a57141f2eefd?w=400" style="width:100%;border-radius:50%;height:200px;object-fit:cover" alt="salad">
+</div>
+
+<div class="white-box" id="whySec">
+<h3 style="text-align:center">Why Choose Organic Food Store?</h3>
+<div class="why">
+<div class="why-box">🛡️<b>Premium Quality</b>Organic Products</div>
+<div class="why-box">🌍<b>Sustainably Sourced</b>From local farms</div>
+<div class="why-box">💚<b>Healthier Lifestyle</b>Live better</div>
+<div class="why-box">👥<b>Trusted by Thousands</b>Happy customers</div>
+</div>
+</div>
+
+<div class="white-box">
+<h3>Customer Favorites</h3>
+<div class="products" id="favoriteGrid">
+<!-- Injected by JS -->
+</div>
+
+<div class="offer-banner">
+<div>
+<small style="background:#ff6a00;padding:2px 8px;border-radius:4px;font-weight:700">LIMITED OFFER</small>
+<b>Get 20% Off Your First Order</b>
+<small style="color:#cbdcc5">Use coupon code: <b>ORGANIC20</b> at checkout</small>
+</div>
+<button class="btn-green" style="background:#fff;color:#0f3d1e" onclick="applyDiscount()">Apply Code</button>
+</div>
+
+<h3 style="margin-top:30px">What Our Customers Say</h3>
+<div class="reviews">
+<div class="rev">👤 <b>Sarah Johnson</b>Amazing quality! My family loves the fresh produce. <br><span style="color:#ffb400">★★★★★</span></div>
+<div class="rev">👤 <b>Michael Brown</b>Best organic store online. Fast delivery and pristine packaging! <br><span style="color:#ffb400">★★★★★</span></div>
+<div class="rev">👤 <b>Emily Davis</b>Love the variety and absolute freshness. Highly recommended. <br><span style="color:#ffb400">★★★★★</span></div>
+</div>
+
+<h3 id="blogSec" style="margin-top:30px">Latest from Our Blog</h3>
+<div class="blogs">
+<div class="blog"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=300"><div><b>5 Easy Organic Recipes</b><br>For a Healthier You & Family</div></div>
+<div class="blog"><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300"><div><b>Why Organic Food is Better</b><br>For the Environment & Future</div></div>
+<div class="blog"><img src="https://images.unsplash.com/photo-1512621776952-a57141f2eefd?w=300"><div><b>Top 10 Superfoods</b><br>For Daily Energy & Vitality</div></div>
+</div>
+
+<div class="newsletter">
+<div>
+<b>🌿 Join Our Newsletter</b><br>
+<small style="color:#555">Get expert tips, recipes and healthy living ideas</small>
+</div>
+<div style="display:flex;gap:8px;flex:1;max-width:400px">
+<input type="email" id="newsletterEmail" placeholder="Enter your email">
+<button class="btn-green" onclick="subscribeNewsletter()">Subscribe</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<div>
+<b>🌿 Organic Food Store</b>
+Fresh, organic and healthy food delivered directly from local sustainable farms to your doorstep.<br><br>
+Facebook | Instagram | YouTube
+</div>
+<div>
+<b>Quick Links</b>
+<ul>
+<li><a onclick="scrollToSec('hero')">Home</a></li>
+<li><a onclick="scrollToSec('shopSec')">Shop</a></li>
+<li><a onclick="scrollToSec('catSec')">Categories</a></li>
+<li><a onclick="scrollToSec('whySec')">About Us</a></li>
+<li><a onclick="scrollToSec('blogSec')">Blog</a></li>
+</ul>
+</div>
+<div>
+<b>Customer Service</b>
+<ul>
+<li><a>FAQ</a></li>
+<li><a>Shipping Policy</a></li>
+<li><a>Returns & Refunds</a></li>
+<li><a onclick="scrollToSec('whySec')">Contact Us</a></li>
+</ul>
+</div>
+<div>
+<b>Contact Us</b>
+📍 Pir Goth, Khairpur, Sindh<br>
+📞 +92 300 1234567<br>
+✉️ info@organicstore.com
+</div>
+</footer>
+<div class="copyright">
+© 2026 Organic Food Store. All rights reserved. | Designed & Developed with passion by <b style="color:#25d366">HR GRAPHICS</b> 🚀
+</div>
+
+<!-- CART MODAL -->
+<div class="modal" id="cartModal" onclick="if(event.target==this)closeCartModal()">
+<div class="modal-box">
+<h3>Your Shopping Cart <span class="close-modal" onclick="closeCartModal()">&times;</span></h3>
+<div id="cartItemsContainer" style="max-height:250px;overflow-y:auto">
+<!-- Cart items injected here -->
+</div>
+<div class="cart-total">
+<span>Total:</span>
+<span id="cartTotalPrice">$0.00</span>
+</div>
+<button class="btn-green" style="width:100%;padding:10px" onclick="checkoutOrder()">Proceed to Checkout</button>
+</div>
+</div>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923001234567?text=Hello%20Organic%20Store" target="_blank" id="wa">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WA">
+</a>
+
+<script>
+// Products Data
+const products = [
+  {id:1, name:"Organic Avocado", category:"Fruits", price:4.99, img:"https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?w=300"},
+  {id:2, name:"Organic Quinoa", category:"Grains", price:5.99, img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?w=300"},
+  {id:3, name:"Raw Honey", category:"Sweet", price:8.99, img:"https://images.unsplash.com/photo-1587049352847-4a222e784d38?w=300"},
+  {id:4, name:"Organic Almonds", category:"Nuts", price:9.99, img:"https://images.unsplash.com/photo-1508061253366-f7da15bbf6e7?w=300"},
+  {id:5, name:"Organic Blueberries", category:"Fruits", price:6.99, img:"https://images.unsplash.com/photo-1498557850523-fd3d118b962e?w=300"},
+  {id:6, name:"Organic Oats", category:"Grains", price:3.99, img:"https://images.unsplash.com/photo-1516684732162-798a0062be99?w=300"},
+  {id:7, name:"Organic Spinach", category:"Superfoods", price:2.49, img:"https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=300"},
+  {id:8, name:"Organic Chia Seeds", category:"Superfoods", price:5.99, img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?w=300"}
+];
+
+let cart = [];
+let discountApplied = false;
+
+function renderProducts(filter = 'All', containerId = 'productGrid') {
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+  
+  const filtered = filter === 'All' ? products.slice(0,4) : products.filter(p => p.category === filter);
+  const targetProducts = containerId === 'favoriteGrid' ? products.slice(4,8) : (filtered.length ? filtered : products);
+
+  targetProducts.forEach(p => {
+    container.innerHTML += `
+      <div class="p-card">
+        <img src="${p.img}" alt="${p.name}">
+        <h4>${p.name}</h4>
+        <span class="price">$${p.price.toFixed(2)}</span>
+        <button onclick="addToCart(${p.id})">Add to Cart</button>
+      </div>
+    `;
+  });
+}
+
+function filterCategory(cat) {
+  renderProducts(cat, 'productGrid');
+  scrollToSec('shopSec');
+}
+
+function addToCart(id) {
+  const item = products.find(p => p.id === id);
+  const existing = cart.find(c => c.id === id);
+  if(existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({...item, qty: 1});
+  }
+  updateCartCount();
+  alert(item.name + " added to your cart!");
+}
+
+function updateCartCount() {
+  const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  document.getElementById('cartCount').innerText = totalCount;
+}
+
+function openCartModal() {
+  const container = document.getElementById('cartItemsContainer');
+  container.innerHTML = "";
+  
+  if(cart.length === 0) {
+    container.innerHTML = `<p style="text-align:center;color:#666;padding:20px">Your cart is empty.</p>`;
+  } else {
+    cart.forEach(item => {
+      container.innerHTML += `
+        <div class="cart-item-row">
+          <div><b>${item.name}</b><br><small>$${item.price.toFixed(2)} x ${item.qty}</small></div>
+          <div>
+            <b>$${(item.price * item.qty).toFixed(2)}</b>
+            <button onclick="removeFromCart(${item.id})" style="background:#ff3b30;color:#fff;border:0;padding:3px 8px;border-radius:4px;margin-left:8px;cursor:pointer">✕</button>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  let total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+  if(discountApplied) total *= 0.8;
+  document.getElementById('cartTotalPrice').innerText = '$' + total.toFixed(2);
+  document.getElementById('cartModal').classList.add('active');
+}
+
+function closeCartModal() {
+  document.getElementById('cartModal').classList.remove('active');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartCount();
+  openCartModal();
+}
+
+function applyDiscount() {
+  const code = prompt("Enter discount coupon code:");
+  if(code && code.trim().toUpperCase() === "ORGANIC20") {
+    discountApplied = true;
+    alert("Success! 20% discount applied to your order.");
+  } else if(code) {
+    alert("Invalid coupon code.");
+  }
+}
+
+function checkoutOrder() {
+  if(cart.length === 0) {
+    alert("Your cart is empty!");
+    return;
+  }
+  alert("Thank you for your order! Your organic products will be delivered shortly.");
+  cart = [];
+  discountApplied = false;
+  updateCartCount();
+  closeCartModal();
+}
+
+function subscribeNewsletter() {
+  const email = document.getElementById('newsletterEmail').value.trim();
+  if(!email) {
+    alert("Please enter a valid email address.");
+    return;
+  }
+  alert("Thank you for subscribing! Check your inbox for exclusive recipes and healthy tips.");
+  document.getElementById('newsletterEmail').value = "";
+}
+
+function scrollToSec(id) {
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+function toggleMenu() {
+  document.getElementById('navMenu').classList.remove('show');
+}
+
+// Initial renders
+renderProducts('All', 'productGrid');
+renderProducts('All', 'favoriteGrid');
+</script>
+</body>
+</html>

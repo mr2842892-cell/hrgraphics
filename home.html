@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Graphics - Home</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Poppins) -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Bug Fixed: Changed '-' to '*' */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: url('bg/IMG-20261018-WA8822.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #f8f9fa;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(30, 41, 59, 0.92) 100%);
+            z-index: -1;
+        }
+
+        /* --- PEACOCK INTRO SPLASH SCREEN --- */
+        #peacock-intro {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, #0f2942 0%, #060e1a 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            padding: 20px;
+        }
+
+        #peacock-intro.hide-intro {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .peacock-stage {
+            position: relative;
+            width: 300px;
+            height: 220px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 20px;
+        }
+
+        /* Peacock Feathers Fan */
+        .feathers {
+            position: absolute;
+            bottom: 35px;
+            width: 260px;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            transform-origin: bottom center;
+            animation: spreadFan 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .feather {
+            position: absolute;
+            bottom: 0;
+            width: 36px;
+            height: 130px;
+            background: linear-gradient(to top, #0f766e, #06b6d4, #22c55e);
+            border-radius: 50% 50% 50% 50% / 70% 70% 30% 30%;
+            transform-origin: bottom center;
+            box-shadow: 0 0 12px rgba(6, 182, 212, 0.5);
+            display: flex;
+            justify-content: center;
+            padding-top: 12px;
+            opacity: 0;
+            animation: featherPop 0.6s ease forwards;
+        }
+
+        /* Peacock Eye Spot on each feather */
+        .feather::before {
+            content: '';
+            width: 18px;
+            height: 24px;
+            background: radial-gradient(circle at 50% 60%, #0f172a 25%, #2563eb 50%, #facc15 80%, #22c55e 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 6px rgba(250, 204, 21, 0.6);
+        }
+
+        .f1 { transform: rotate(-72deg); animation-delay: 0.2s; }
+        .f2 { transform: rotate(-48deg); animation-delay: 0.35s; }
+        .f3 { transform: rotate(-24deg); animation-delay: 0.5s; }
+        .f4 { transform: rotate(0deg);   animation-delay: 0.65s; }
+        .f5 { transform: rotate(24deg);  animation-delay: 0.5s; }
+        .f6 { transform: rotate(48deg);  animation-delay: 0.35s; }
+        .f7 { transform: rotate(72deg);  animation-delay: 0.2s; }
+
+        /* Peacock Body */
+        .peacock-body {
+            position: relative;
+            z-index: 5;
+            width: 46px;
+            height: 95px;
+            background: linear-gradient(180deg, #0284c7, #1e3a8a, #0f172a);
+            border-radius: 50% 50% 45% 45%;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.7);
+            animation: bodyBounce 2s ease-in-out infinite;
+        }
+
+        /* Neck & Head */
+        .peacock-head {
+            position: absolute;
+            top: -22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 28px;
+            height: 28px;
+            background: #0284c7;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+        }
+
+        /* Beak */
+        .peacock-head::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 10px;
+            border-top: 5px solid transparent;
+            border-bottom: 5px solid transparent;
+            border-left: 12px solid #facc15;
+        }
+
+        /* Crown (Kalgi) */
+        .peacock-crown {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 12px;
+            border-left: 2px solid #38bdf8;
+            border-right: 2px solid #38bdf8;
+            border-top: 3px dotted #facc15;
+            border-radius: 50%;
+        }
+
+        .intro-brand {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #ffffff 10%, #38bdf8 50%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: revealText 1s ease 1.1s forwards;
+            text-shadow: 0 5px 25px rgba(56, 189, 248, 0.4);
+        }
+
+        .intro-sub {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-top: 6px;
+            opacity: 0;
+            animation: revealText 1s ease 1.5s forwards;
+        }
+
+        .intro-controls {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .intro-btn {
+            background: linear-gradient(135deg, #0ea5e9, #22c55e);
+            color: #fff;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+            transition: transform 0.2s ease;
+        }
+
+        .intro-btn.skip {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: none;
+        }
+
+        .intro-btn:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes spreadFan {
+            0% { transform: scale(0.2); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes featherPop {
+            to { opacity: 1; }
+        }
+
+        @keyframes bodyBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        @keyframes revealText {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Navigation Bar --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 19px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 22px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+        .nav-subscribe-btn {
+            background: linear-gradient(135deg, #0ea5e9, #2563eb);
+            color: white !important;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-weight: 600 !important;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-subscribe-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6);
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            padding: 45px 20px 20px 20px;
+        }
+
+        .header-logo {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #38bdf8;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            margin-bottom: 20px;
+            animation: pulseLogo 3s infinite ease-in-out;
+        }
+
+        @keyframes pulseLogo {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+            50% { transform: scale(1.03); box-shadow: 0 0 25px rgba(56, 189, 248, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(56, 189, 248, 0.4); }
+        }
+
+        .welcome-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 20%, #38bdf8 60%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 5px 20px rgba(56, 189, 248, 0.3);
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            color: #cbd5e1;
+            letter-spacing: 0.8px;
+            margin-bottom: 30px;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            border-left: 3px solid #38bdf8;
+            border-right: 3px solid #38bdf8;
+            padding: 8px 15px;
+            background: rgba(56, 189, 248, 0.05);
+            border-radius: 8px;
+        }
+
+        /* --- Main Container --- */
+        main {
+            max-width: 850px;
+            margin: 0 auto 40px auto;
+            padding: 40px;
+            background: rgba(30, 41, 59, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            flex: 1;
+            width: 92%;
+        }
+
+        main p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        /* --- Work Section --- */
+        .Work-section {
+            margin-top: 25px;
+            padding: 25px;
+            background: rgba(15, 23, 42, 0.55);
+            border-radius: 16px;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .Work-section h2 {
+            font-size: 24px;
+            color: #38bdf8;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .Work-section h3 {
+            font-size: 18px;
+            color: #ffffff;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+
+        .apply-btn {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+            color: #ffffff;
+            border: none;
+            padding: 12px 35px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            text-decoration: none;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 25px rgba(14, 165, 233, 0.6);
+        }
+
+        /* --- Bottom Action Buttons Row --- */
+        .bottom-btn-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .about-me-btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #ffffff;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .about-me-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.6);
+        }
+
+        .open-modal-btn {
+            background: linear-gradient(135deg, #25d366, #1ebe5d);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .open-modal-btn:hover {
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* --- Animated Popup Modals Styling --- */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease-in-out;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .contact-modal {
+            background: rgba(30, 41, 59, 0.96);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+            transform: translateY(40px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: left;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active .contact-modal {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-btn:hover {
+            background: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .contact-modal h2 {
+            font-size: 22px;
+            color: #38bdf8;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .contact-modal p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: #cbd5e1;
+            margin-bottom: 5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: #38bdf8;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 8px rgba(56, 189, 248, 0.25);
+        }
+
+        .form-control option {
+            background: #0f172a;
+            color: #fff;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-reset-form {
+            background: rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset-form:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-send-whatsapp {
+            background: #25d366;
+            color: white;
+            border: none;
+            flex: 2;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-send-whatsapp:hover {
+            background: #20ba5a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* --- Footer Section --- */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 22px 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 18px;
+            margin-top: 5px;
+        }
+
+        .footer-socials a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .footer-socials a.facebook:hover {
+            background: #1877f2;
+            border-color: #1877f2;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(24, 119, 242, 0.4);
+        }
+
+        .footer-socials a.whatsapp:hover {
+            background: #25d366;
+            border-color: #25d366;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        .footer-text {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .footer-text span {
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        /* --- Floating WhatsApp Button --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: white;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            background: #20ba5a;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        /* --- Mobile Responsive Queries --- */
+        @media(max-width: 768px) {
+            .navbar {
+                padding: 14px 16px;
+                flex-direction: column;
+                gap: 12px;
+            }
+            .nav-links {
+                gap: 10px 14px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .nav-links a {
+                font-size: 13px;
+            }
+            .header-logo {
+                width: 105px;
+                height: 105px;
+            }
+            .welcome-title {
+                font-size: 26px;
+            }
+            .welcome-subtitle {
+                font-size: 14px;
+            }
+            main {
+                padding: 22px 16px;
+                width: 95%;
+            }
+            .about-me-btn,
+            .open-modal-btn {
+                width: 100%;
+                justify-content: center;
+                font-size: 15px;
+                padding: 12px 20px;
+            }
+            .intro-brand {
+                font-size: 28px;
+            }
+            .whatsapp-float {
+                bottom: 15px;
+                right: 15px;
+                width: 48px;
+                height: 48px;
+                font-size: 22px;
+            }
+        }
+    </style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+
+    <!-- Peacock Animated Intro Splash Screen -->
+    <div id="peacock-intro">
+        <div class="peacock-stage">
+            <div class="feathers">
+                <div class="feather f1"></div>
+                <div class="feather f2"></div>
+                <div class="feather f3"></div>
+                <div class="feather f4"></div>
+                <div class="feather f5"></div>
+                <div class="feather f6"></div>
+                <div class="feather f7"></div>
+            </div>
+            <div class="peacock-body">
+                <div class="peacock-head">
+                    <div class="peacock-crown"></div>
+                </div>
+            </div>
+        </div>
+        <div class="intro-brand">HR GRAPHICS</div>
+        <div class="intro-sub">Creative Design & Web Development</div>
+        <div class="intro-controls">
+            <button class="intro-btn" onclick="playPeacockCall()">
+                <i class="fa-solid fa-volume-high"></i> Play Peacock Sound
+            </button>
+            <button class="intro-btn skip" onclick="closeIntro()">
+                Enter Site <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Optional: Agar aapke paas apni real peacock sound MP3 ho to yahan path dein -->
+    <!-- <audio id="peacockAudio" src="sounds/peacock.mp3" preload="auto"></audio> -->
+
+    <!-- Navigation Bar (About Me removed from navbar) -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr1.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self" class="active">Home</a></li>
+            <li><a href="service-1.html" target="_self">Our Services</a></li>
+            <li><a href="Work-1.html" target="_self">Our Work</a></li>
+            <li><a href="learnhtml.html" target="_self">LearnHTML</a></li>
+            <li><a onclick="toggleSubscribeModal(true)" class="nav-subscribe-btn">Subscribe</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Header Section -->
+    <header>
+        <img src="images/hr1.jpg" class="header-logo" alt="Website Logo">
+        <h1 class="welcome-title">✨ Welcome to HR Graphics ✨</h1>
+        <p class="welcome-subtitle">Professional Web Development, Graphic Design & Custom Logo Making Solutions</p>
+    </header>
+
+    <!-- Main Card Section -->
+    <main>
+        <p>Hello! My name is <strong>Muhammad Ramzan</strong>, and I am a Graphics Designer & Web Developer, founder of <b>HR Graphics.</b></p>
+        <p>This is my personal space on the internet where I showcase my creativity, my projects, and my journey in the world of design and web development.</p>
+        
+        <div class="Work-section"> 
+            <h2>Want to Work With Us?</h2>
+            <h3>Join HR Graphics Team</h3>
+            <p>Are you passionate about Graphic designing, Logo Making, or Web Development?<br>
+            Do you have creative skills and want to grow your career with a professional team?<br><br>
+            <b>HR Graphics</b> is offering opportunities for talented Designers and Developers to work with us on exciting projects. If you have skills and dedication, we would love to have you on our team.</p>
+            <p style="font-size: 16px; margin-top: 15px; color: #38bdf8; font-weight: 500;">Apply now and become a part of our creative journey!</p>
+            <a href="Application.html" class="apply-btn">Apply Now</a>
+        </div>
+
+        <!-- Bottom Action Buttons (About Me Button + Contact Modal Trigger) -->
+        <div class="bottom-btn-row">
+            <a href="Aboutme.html" target="_self" class="about-me-btn">
+                <i class="fa-solid fa-user"></i> About Me
+            </a>
+            <button class="open-modal-btn" onclick="toggleContactModal(true)">
+                <i class="fa-solid fa-comments"></i> Open Quick Contact Form
+            </button>
+        </div>
+    </main>
+
+    <!-- Animated Popup Contact Modal -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="contact-modal">
+            <button class="modal-close-btn" onclick="toggleContactModal(false)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2>💬 Quick Inquiry & Message</h2>
+            <form id="quickContactForm" onsubmit="sendQuickMessage(event)">
+                <div class="form-group">
+                    <label>Your Name *</label>
+                    <input type="text" id="qName" class="form-control" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="qPhone" class="form-control" required placeholder="03XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>Select Service *</label>
+                    <select id="qService" class="form-control" required>
+                        <option value="">-- Choose a Service --</option>
+                        <option value="Logo Design">Logo Design</option>
+                        <option value="Website Design">Website Design</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Visiting Card Design">Visiting Card Design</option>
+                        <option value="Banner & Social Media Design">Banner & Social Media Design</option>
+                        <option value="Custom Development">Custom Development</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Your Message *</label>
+                    <textarea id="qMsg" class="form-control" required placeholder="Write your project details or questions here..."></textarea>
+                </div>
+                <div class="modal-btn-group">
+                    <button type="reset" class="btn-reset-form">Reset</button>
+                    <button type="submit" class="btn-send-whatsapp">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 18px;"></i> Send Message
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Animated Popup Subscribe Modal -->
+    <div class="modal-overlay" id="subscribeModal">
+        <div class="contact-modal">
+            <button class="modal-close-btn" onclick="toggleSubscribeModal(false)">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2>📬 Subscribe to Our Newsletter</h2>
+            <p>Get updates on our latest designs, services, and web development tips directly on WhatsApp.</p>
+            <form id="subscribeForm" onsubmit="sendSubscribe(event)">
+                <div class="form-group">
+                    <label>Email Address *</label>
+                    <input type="email" id="subEmail" class="form-control" required placeholder="Enter your email address">
+                </div>
+                <div class="modal-btn-group">
+                    <button type="reset" class="btn-reset-form">Reset</button>
+                    <button type="submit" class="btn-send-whatsapp">
+                        <i class="fa-solid fa-paper-plane" style="font-size: 16px;"></i> Subscribe
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2026 <span>HR Graphics</span>. All Rights Reserved. Designed by <strong>Muhammad Ramzan</strong></p>
+            <div class="footer-socials">
+                <a href="https://facebook.com" target="_blank" class="facebook" title="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+                <a href="https://wa.me/923283285901" target="_blank" class="whatsapp" title="WhatsApp: 03283285901">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923283285901" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Peacock Call Sound Generator (Web Audio API - no external file needed)
+        function playPeacockCall() {
+            const customAudio = document.getElementById("peacockAudio");
+            if (customAudio) {
+                customAudio.play().catch(() => {});
+                return;
+            }
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const ctx = new AudioCtx();
+                const now = ctx.currentTime;
+
+                [0, 0.35].forEach((offset, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(i === 0 ? 1150 : 1050, now + offset);
+                    osc.frequency.exponentialRampToValueAtTime(i === 0 ? 780 : 620, now + offset + 0.28);
+
+                    gain.gain.setValueAtTime(0.001, now + offset);
+                    gain.gain.exponentialRampToValueAtTime(0.22, now + offset + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.32);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + offset);
+                    osc.stop(now + offset + 0.34);
+                });
+            } catch (e) {
+                console.log("Audio play blocked until user interacts.");
+            }
+        }
+
+        function closeIntro() {
+            const intro = document.getElementById("peacock-intro");
+            if (intro) intro.classList.add("hide-intro");
+        }
+
+        window.addEventListener("load", () => {
+            setTimeout(closeIntro, 4500);
+        });
+
+        function toggleContactModal(open) {
+            let modal = document.getElementById("contactModal");
+            if (open) {
+                modal.classList.add("active");
+            } else {
+                modal.classList.remove("active");
+            }
+        }
+
+        function toggleSubscribeModal(open) {
+            let modal = document.getElementById("subscribeModal");
+            if (open) {
+                modal.classList.add("active");
+            } else {
+                modal.classList.remove("active");
+            }
+        }
+
+        window.onclick = function(event) {
+            let contactModal = document.getElementById("contactModal");
+            let subscribeModal = document.getElementById("subscribeModal");
+            if (event.target == contactModal) {
+                toggleContactModal(false);
+            }
+            if (event.target == subscribeModal) {
+                toggleSubscribeModal(false);
+            }
+        }
+
+        function sendQuickMessage(e) {
+            e.preventDefault();
+            let name = document.getElementById("qName").value;
+            let phone = document.getElementById("qPhone").value;
+            let service = document.getElementById("qService").value;
+            let message = document.getElementById("qMsg").value;
+
+            let num = "923283285901";
+            let text = `*New Customer Inquiry - HR Graphics*%0A%0A` +
+                       `👤 *Name:* ${name}%0A` +
+                       `📞 *Phone:* ${phone}%0A` +
+                       `💼 *Service:* ${service}%0A` +
+                       `📝 *Message:* ${message}`;
+
+            window.open(`https://wa.me/${num}?text=${text}`, '_blank');
+            toggleContactModal(false);
+        }
+
+        function sendSubscribe(e) {
+            e.preventDefault();
+            let email = document.getElementById("subEmail").value;
+            let num = "923283285901";
+            let text = `*New Newsletter Subscription - HR Graphics*%0A%0A` +
+                       `📧 *Subscriber Email:* ${email}`;
+
+            window.open(`https://wa.me/${num}?text=${text}`, '_blank');
+            toggleSubscribeModal(false);
+        }
+    </script>
+
+</body>
+</html>

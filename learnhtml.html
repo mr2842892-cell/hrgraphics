@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEARN HTML BY HR GRAPHICS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Noto+Nastaliq+Urdu:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{background:#f5f7ff}
+header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 15px rgba(0,0,0,0.08);position:sticky;top:0;z-index:99}
+.logo-area{display:flex;align-items:center;gap:12px}
+.logo-area img{width:60px;height:60px;border-radius:14px;object-fit:contain;background:#ffffff;padding:3px}
+.logo-area h2{color:#0a1a9c;line-height:1.1} .logo-area h2 span{color:#ff2a6d;display:block;font-size:13px;letter-spacing:2px}
+.hero{background:linear-gradient(135deg,#0a1a9c,#7a11ff 60%,#ff6a00);color:#fff;text-align:center;padding:50px 5%}
+.hero h1{font-size:42px} .hero h1 span{color:#ffeb3b}
+.container{padding:0 5% 30px 5%}
+ /* --- نیویگیشن بار (گلاس مورفزم) --- */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 6%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+        }
+
+        .logo-container span {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #cbd5e1;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #38bdf8;
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+
+.intro{background:#fff;border-radius:22px;padding:28px;margin:25px 0;box-shadow:0 10px 30px rgba(0,0,0,0.07);border-right:8px solid #ff2a6d}
+.intro h2{color:#ff2a6d;font-size:28px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}.hero h1{font-size:32px}}
+.box{border-radius:14px;padding:16px;line-height:1.9;font-size:13.5px;border:1px solid}
+.en{background:#eef1ff;border-color:#cbd3ff}
+.ur{font-family:'Noto Nastaliq Urdu';direction:rtl;text-align:right;font-size:20px;line-height:2.2;background:#fff8e6;border-color:#ffe2a0}
+
+.type-intro{background:#fff;border-radius:22px;padding:26px;margin:30px 0;box-shadow:0 12px 35px rgba(0,0,0,0.07);border-top:8px solid #0a1a9c}
+.type-intro h2{font-size:26px;margin-bottom:12px;color:#0a1a9c}
+
+.example-section{background:#fff;border-radius:20px;padding:24px;margin:30px 0;box-shadow:0 10px 30px rgba(0,0,0,0.06)}
+.example-section h2{font-size:22px;color:#fff;padding:12px 18px;border-radius:12px;margin-bottom:18px;background:linear-gradient(90deg,#0a1a9c,#ff2a6d)}
+
+.card{border:1px solid #e5e7ff;border-radius:14px;padding:16px;margin:14px 0;display:grid;grid-template-columns:1.1fr 0.9fr;gap:14px}
+@media(max-width:800px){.card{grid-template-columns:1fr}}
+pre{background:#111;color:#7CFF7C;padding:14px;border-radius:10px;font-size:12px;font-family:'JetBrains Mono';white-space:pre-wrap}
+.view{border:2px dashed #8a90ff;background:#fafaff;border-radius:10px;padding:16px;min-height:70px}
+.label{font-size:11px;font-weight:800;margin-bottom:6px}
+
+footer{background:#080e3a;color:#fff;text-align:center;padding:28px;margin-top:30px} footer b{color:#ffeb3b;font-size:18px}
+</style>
+<style id="mobile-fix">
+@media (max-width:768px){
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{overflow-wrap:break-word;min-width:0}
+img,video,iframe,svg,canvas{max-width:100%!important}
+img,video{height:auto}
+pre{white-space:pre-wrap;max-width:100%;overflow-x:auto}
+table{display:block;max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%;font-size:16px}
+header,nav,nav ul,.navbar,.menu,.nav-links{flex-wrap:wrap!important;height:auto!important;max-width:100%}
+header,section,footer,main{padding-left:14px!important;padding-right:14px!important}
+.container,.wrapper,.content,section,main,div,form,fieldset{max-width:100%;min-width:0}
+[style*="grid-template-columns"],.grid,.services,.products,.cards,.gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))!important}
+marquee{max-width:100%}
+audio{width:100%}
+}
+</style>
+</head>
+<body>
+   <!-- نیویگیشن بار -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/hr3.jpg" alt="HR Graphics Logo">
+            <span>HR Graphics</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Home.html" target="_self">Home</a></li>
+            
+            <li><a href="learnhtml.html" target="_self" class="active">learnhtml</a></li>
+            <li><a href="learncss.html" target="_self">learncss</a></li>
+            
+             <li><a href="learnjava.html" target="_self">LearnJava</a></li>
+        </ul>
+    </nav>
+
+<header>
+<div class="logo-area">
+<img src="images/hr1.jpg" alt="HR Graphics Logo">
+<h2>HR GRAPHICS <span>LEARN HTML</span></h2>
+</div>
+<div style="font-weight:800;color:#ff2a6d">HTML COURSE</div>
+</header>
+
+<div class="hero">
+<h1>LEARN <span>HTML</span> BY HR GRAPHICS</h1>
+<p>Complete HTML Course - From Introduction to All Tags with Examples and Live View</p>
+<p style="font-family:'Noto Nastaliq Urdu';font-size:22px;margin-top:6px">مکمل ایچ ٹی ایم ایل کورس - تعارف سے تمام ٹیگز تک مثال اور لائیو ویو کے ساتھ</p>
+</div>
+
+<div class="container">
+
+<!-- HTML INTRODUCTION -->
+<div class="intro">
+<h2>📖 HTML کیا ہے؟ - What is HTML?</h2>
+<div class="grid2">
+<div class="box en">
+<b>What is HTML?</b><br>
+HTML stands for HyperText Markup Language. It is the skeleton of all websites. Without HTML, no website exists. CSS makes it beautiful, JavaScript makes it working.<br><br>
+<b>When was it made?</b><br>
+Created by Tim Berners-Lee in 1990-1991 at CERN. First version in 1991. Latest is HTML5 (2014).<br><br>
+<b>How many types of tags?</b><br>
+4 Main Categories:<br>
+1. Text Tags (h1, p, b, i)<br>
+2. Media Tags (img, video, audio)<br>
+3. Layout Tags (div, section, header, footer)<br>
+4. Form Tags (form, input, button)
+</div>
+<div class="box ur">
+<b>ایچ ٹی ایم ایل کیا ہے؟</b><br>
+HTML کا مطلب ہے HyperText Markup Language۔ یہ تمام ویب سائٹس کا ڈھانچہ ہے۔ HTML کے بغیر کوئی ویب سائٹ نہیں بنتی۔ CSS اس کو خوبصورت بناتی ہے، JavaScript اس کو چلاتی ہے۔<br><br>
+<b>کب بنی؟</b><br>
+1990-1991 میں Tim Berners-Lee نے CERN میں بنائی۔ پہلا ورژن 1991 میں آیا۔ تازہ ترین HTML5 ہے (2014)۔<br><br>
+<b>کتنی اقسام ہیں؟</b><br>
+4 بڑی اقسام:<br>
+1. تحریری ٹیگز (h1, p, b, i)<br>
+2. میڈیا ٹیگز (img, video, audio)<br>
+3. لے آؤٹ ٹیگز (div, section, header, footer)<br>
+4. فارم ٹیگز (form, input, button)
+</div>
+</div>
+</div>
+
+<!-- TEXT TAGS INTRO -->
+<div class="type-intro">
+<h2>1. TEXT TAGS کیا ہیں؟ - تحریری ٹیگز</h2>
+<div class="grid2">
+<div class="box en"><b>What are Text Tags?</b><br>Tags used to write and style text. Most used tags in HTML.<br><b>Why use?</b> To create headings, paragraphs, bold, italic text for website content.</div>
+<div class="box ur"><b>تحریری ٹیگز کیا ہیں؟</b><br>وہ ٹیگز جو تحریر لکھنے اور اسٹائل کرنے کے لیے استعمال ہوتے ہیں۔ HTML میں سب سے زیادہ استعمال ہونے والے ٹیگز۔<br><b>کیوں استعمال ہوتے ہیں؟</b> ویب سائٹ پر سرخی، پیراگراف، موٹا، ترچھا متن بنانے کے لیے۔</div>
+</div>
+</div>
+
+<div class="example-section">
+<h2>TEXT TAGS کے Examples - H1, P, B, I, U</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - H1 to H6 Heading</div><pre>&lt;h1&gt;یہ سب سے بڑی سرخی ہے - H1&lt;/h1&gt;
+&lt;h2&gt;یہ دوسری سرخی ہے - H2&lt;/h2&gt;
+&lt;h3&gt;یہ تیسری سرخی ہے - H3&lt;/h3&gt;
+&lt;h6&gt;یہ سب سے چھوٹی سرخی ہے - H6&lt;/h6&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><h1 style="margin:0;font-size:24px">یہ سب سے بڑی سرخی ہے - H1</h1><h2 style="margin:5px 0;font-size:20px">یہ دوسری سرخی ہے - H2</h2><h3 style="margin:5px 0;font-size:17px">یہ تیسری سرخی ہے - H3</h3><h6 style="margin:5px 0">یہ سب سے چھوٹی سرخی ہے - H6</h6></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Paragraph & Formatting</div><pre>&lt;p&gt;یہ پیراگراف ہے - عام تحریر کے لیے&lt;/p&gt;
+
+&lt;b&gt;یہ موٹا متن ہے - Bold&lt;/b&gt;
+&lt;i&gt;یہ ترچھا متن ہے - Italic&lt;/i&gt;
+&lt;u&gt;یہ نیچے لکیر والا متن ہے - Underline&lt;/u&gt;
+&lt;br&gt; &lt;!-- نئی لائن --&gt;
+&lt;hr&gt; &lt;!-- لکیر --&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><p style="margin:0 0 8px 0">یہ پیراگراف ہے - عام تحریر کے لیے</p><b>یہ موٹا متن ہے - Bold</b><br><i>یہ ترچھا متن ہے - Italic</i><br><u>یہ نیچے لکیر والا متن ہے - Underline</u><br><hr style="margin:8px 0"></div></div>
+</div>
+</div>
+
+<!-- MEDIA TAGS INTRO -->
+<div class="type-intro" style="border-top-color:#ff2a6d">
+<h2 style="color:#ff2a6d">2. MEDIA TAGS کیا ہیں؟ - میڈیا ٹیگز</h2>
+<div class="grid2">
+<div class="box en"><b>What are Media Tags?</b><br>Tags used to add images, videos, links.<br><b>Why use?</b> To make website attractive with photos and videos, and to link to other pages.</div>
+<div class="box ur"><b>میڈیا ٹیگز کیا ہیں؟</b><br>وہ ٹیگز جو تصویر، ویڈیو، لنک لگانے کے لیے استعمال ہوتے ہیں۔<br><b>کیوں استعمال ہوتے ہیں؟</b> ویب سائٹ کو تصویروں اور ویڈیوز سے پرکشش بنانے اور دوسرے پیجز سے جوڑنے کے لیے۔</div>
+</div>
+</div>
+
+<div class="example-section">
+<h2 style="background:linear-gradient(90deg,#ff2a6d,#ff6a00)">MEDIA TAGS کے Examples - IMG, A, VIDEO</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - Image Tag</div><pre>&lt;img src="my-photo.jpg" 
+     alt="میری تصویر"
+     width="200"
+     height="150"&gt;
+
+&lt;!-- src = تصویر کا نام / لنک --&gt;
+&lt;!-- alt = اگر تصویر نہ کھلے تو یہ لکھا آئے گا --&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><img src="https://via.placeholder.com/200x120?text=My+Photo" alt="میری تصویر" style="border-radius:8px;border:2px solid #ddd"><p style="font-size:11px;color:gray;margin-top:6px">↑ یہ img ٹیگ سے تصویر آئی ہے</p></div></div>
+</div>
+<!-- MEDIA TAGS - VIDEO AND AUDIO ADDED -->
+
+<div class="card">
+<div><div class="label">💻 CODE - Video Tag</div><pre>&lt;video width="100%" 
+       height="200" 
+       controls
+       autoplay
+       loop&gt;
+  &lt;source src="my-video.mp4" type="video/mp4"&gt;
+  &lt;source src="my-video.webm" type="video/webm"&gt;
+  آپ کا براؤزر ویڈیو سپورٹ نہیں کرتا
+&lt;/video&gt;
+
+&lt;!-- controls = پلے، پاز، والیوم بٹن --&gt;
+&lt;!-- autoplay = خود چلنا --&gt;
+&lt;!-- loop = بار بار چلنا --&gt;
+&lt;!-- width/height = سائز --&gt;</pre></div>
+<div><div class="label">👁️ VIEW - Video Tag</div><div class="view"><video width="100%" height="180" controls style="border-radius:8px;background:#000"><source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">آپ کا براؤزر ویڈیو سپورٹ نہیں کرتا</video><p style="font-size:11px;color:gray;margin-top:6px">↑ یہ video ٹیگ سے ویڈیو آئی ہے - controls سے بٹن آئے ہیں</p></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Audio Tag</div><pre>&lt;audio controls
+       autoplay
+       loop&gt;
+  &lt;source src="my-audio.mp3" type="audio/mpeg"&gt;
+  &lt;source src="my-audio.ogg" type="audio/ogg"&gt;
+  آپ کا براؤزر آڈیو سپورٹ نہیں کرتا
+&lt;/audio&gt;
+
+&lt;!-- controls = پلے، پاز، والیوم --&gt;
+&lt;!-- autoplay = خود بجنا --&gt;
+&lt;!-- loop = بار بار بجنا --&gt;</pre></div>
+<div><div class="label">👁️ VIEW - Audio Tag</div><div class="view"><audio controls style="width:100%;margin-top:10px"><source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">آپ کا براؤزر آڈیو سپورٹ نہیں کرتا</audio><div style="background:#eef1ff;padding:12px;border-radius:8px;margin-top:12px;text-align:center"><p style="font-size:13px">🎵 آڈیو پلیئر</p><p style="font-size:11px;color:gray;margin-top:4px">اوپر والا audio ٹیگ سے بنا ہے - Play دبائیں تو آواز آئے گی</p></div></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Link Tag (Anchor)</div><pre>&lt;a href="https://google.com"&gt;
+  گوگل پر جائیں
+&lt;/a&gt;
+
+&lt;a href="about.html"&gt;
+  About Page
+&lt;/a&gt;
+
+&lt;a href="https://wa.me/923000000000"&gt;
+  واٹس ایپ پر رابطہ
+&lt;/a&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><a href="#" style="background:#0a1a9c;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;display:inline-block;margin:3px">گوگل پر جائیں</a><br><a href="#" style="color:#ff2a6d;text-decoration:underline;margin:3px;display:inline-block">About Page</a><br><a href="#" style="background:#25D366;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;display:inline-block;margin:3px">واٹس ایپ پر رابطہ</a></div></div>
+</div>
+</div>
+
+<!-- LAYOUT TAGS INTRO -->
+<div class="type-intro" style="border-top-color:#2d8a3e">
+<h2 style="color:#2d8a3e">3. LAYOUT TAGS کیا ہیں؟ - لے آؤٹ ٹیگز</h2>
+<div class="grid2">
+<div class="box en" style="background:#f0fff0;border-color:#b3e0b3"><b>What are Layout Tags?</b><br>Tags used to make structure of page - header, footer, sections, divs.<br><b>Why use?</b> To divide page into header, main content, sidebar, footer. Like rooms in a house.</div>
+<div class="box ur"><b>لے آؤٹ ٹیگز کیا ہیں؟</b><br>وہ ٹیگز جو پیج کا ڈھانچہ بنانے کے لیے استعمال ہوتے ہیں - ہیڈر، فوٹر، سیکشن، ڈیو۔<br><b>کیوں استعمال ہوتے ہیں؟</b> پیج کو ہیڈر، مین مواد، سائیڈ بار، فوٹر میں تقسیم کرنے کے لیے۔ جیسے گھر میں کمرے ہوتے ہیں۔</div>
+</div>
+</div>
+
+<div class="example-section">
+<h2 style="background:linear-gradient(90deg,#2d8a3e,#0a7a1a)">LAYOUT TAGS کے Examples - DIV, HEADER, FOOTER, SECTION</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - Div & Section</div><pre>&lt;div style="background: lightblue; 
+            padding: 15px;"&gt;
+  یہ ایک Div ہے - ڈبہ
+&lt;/div&gt;
+
+&lt;section style="background: lightgreen;
+                padding: 15px;
+                margin-top: 10px;"&gt;
+  یہ Section ہے - حصہ
+&lt;/section&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><div style="background:lightblue;padding:15px;border-radius:8px">یہ ایک Div ہے - ڈبہ</div><div style="background:lightgreen;padding:15px;margin-top:10px;border-radius:8px">یہ Section ہے - حصہ</div></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - List Tags (UL, OL, LI)</div><pre>&lt;!-- غیر ترتیب وار فہرست --&gt;
+&lt;ul&gt;
+  &lt;li&gt;سیب&lt;/li&gt;
+  &lt;li&gt;کیلا&lt;/li&gt;
+  &lt;li&gt;آم&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- ترتیب وار فہرست --&gt;
+&lt;ol&gt;
+  &lt;li&gt;پہلا کام&lt;/li&gt;
+  &lt;li&gt;دوسرا کام&lt;/li&gt;
+&lt;/ol&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><div><b>UL - Dots:</b><ul style="margin:5px 0 0 18px"><li>سیب</li><li>کیلا</li><li>آم</li></ul></div><div><b>OL - Numbers:</b><ol style="margin:5px 0 0 18px"><li>پہلا کام</li><li>دوسرا کام</li></ol></div></div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Table Tag</div><pre>&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;نام&lt;/th&gt;
+    &lt;th&gt;عمر&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;علی&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;احمد&lt;/td&gt;
+    &lt;td&gt;22&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><table border="1" style="width:100%;border-collapse:collapse;text-align:center"><tr style="background:#0a1a9c;color:#fff"><th style="padding:8px">نام</th><th style="padding:8px">عمر</th></tr><tr><td style="padding:8px">علی</td><td style="padding:8px">20</td></tr><tr><td style="padding:8px">احمد</td><td style="padding:8px">22</td></tr></table></div></div>
+</div>
+</div>
+
+<!-- FORM TAGS INTRO -->
+<div class="type-intro" style="border-top-color:#7a11ff">
+<h2 style="color:#7a11ff">4. FORM TAGS کیا ہیں؟ - فارم ٹیگز</h2>
+<div class="grid2">
+<div class="box en" style="background:#f0f0ff;border-color:#cbd3ff"><b>What are Form Tags?</b><br>Tags used to take information from user - name, email, password, message.<br><b>Why use?</b> For login, signup, contact form, search box. Without form, user cannot send data.</div>
+<div class="box ur"><b>فارم ٹیگز کیا ہیں؟</b><br>وہ ٹیگز جو صارف سے معلومات لینے کے لیے استعمال ہوتے ہیں - نام، ای میل، پاس ورڈ، پیغام۔<br><b>کیوں استعمال ہوتے ہیں؟</b> لاگ ان، سائن اپ، رابطہ فارم، سرچ باکس کے لیے۔ فارم کے بغیر صارف ڈیٹا نہیں بھیج سکتا۔</div>
+</div>
+</div>
+
+<div class="example-section">
+<h2 style="background:linear-gradient(90deg,#7a11ff,#0a1a9c)">FORM TAGS کے Examples - FORM, INPUT, BUTTON, TEXTAREA</h2>
+
+<div class="card">
+<div><div class="label">💻 CODE - Input Types</div><pre>&lt;form&gt;
+  &lt;label&gt;نام:&lt;/label&gt;
+  &lt;input type="text" placeholder="نام لکھیں"&gt;
+
+  &lt;label&gt;ای میل:&lt;/label&gt;
+  &lt;input type="email" placeholder="email@gmail.com"&gt;
+
+  &lt;label&gt;پاس ورڈ:&lt;/label&gt;
+  &lt;input type="password" placeholder="پاس ورڈ"&gt;
+
+  &lt;label&gt;عمر:&lt;/label&gt;
+  &lt;input type="number" placeholder="20"&gt;
+
+  &lt;label&gt;تاریخ:&lt;/label&gt;
+  &lt;input type="date"&gt;
+&lt;/form&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view">
+<label style="font-size:12px;font-weight:700">نام:</label><input type="text" placeholder="نام لکھیں" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin:4px 0 8px 0;box-sizing:border-box">
+<label style="font-size:12px;font-weight:700">ای میل:</label><input type="email" placeholder="email@gmail.com" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin:4px 0 8px 0;box-sizing:border-box">
+<label style="font-size:12px;font-weight:700">پاس ورڈ:</label><input type="password" placeholder="پاس ورڈ" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;margin:4px 0 8px 0;box-sizing:border-box">
+</div></div>
+</div>
+
+<div class="card">
+<div><div class="label">💻 CODE - Button & Textarea</div><pre>&lt;textarea placeholder="اپنا پیغام لکھیں"
+          rows="4" cols="30"&gt;
+&lt;/textarea&gt;
+
+&lt;button type="submit"&gt;
+  جمع کریں - Submit
+&lt;/button&gt;
+
+&lt;button type="reset"&gt;
+  صاف کریں - Reset
+&lt;/button&gt;</pre></div>
+<div><div class="label">👁️ VIEW</div><div class="view"><textarea placeholder="اپنا پیغام لکھیں" rows="3" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box"></textarea><div style="display:flex;gap:8px;margin-top:8px"><button style="background:#0a1a9c;color:#fff;padding:10px 20px;border:none;border-radius:6px;flex:1">جمع کریں - Submit</button><button style="background:#eee;padding:10px 20px;border:1px solid #ccc;border-radius:6px;flex:1">صاف کریں - Reset</button></div></div></div>
+</div>
+</div>
+
+</div>
+
+<footer>
+<h3>COPYRIGHT DESIGNED BY <b>HR GRAPHICS</b></h3>
+<p style="margin-top:8px;font-family:'Noto Nastaliq Urdu';font-size:18px">ایچ ٹی ایم ایل - ویب سائٹ کا ڈھانچہ | HR GRAPHICS</p>
+</footer>
+
+</body>
+</html>
